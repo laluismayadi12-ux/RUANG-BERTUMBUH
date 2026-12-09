@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DISASTER EXPLORER – MPI IPS Kelas VIII Fase D</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#0284c7',
+              darkBlue: '#0f172a',
+              green: '#10b981',
+              darkGreen: '#047857',
+              orange: '#f97316',
+              light: '#f8fafc',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+    }
+    .btn-glow {
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    /* Flashcard 3D Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Tug of War Rope & Characters */
+    .tug-character {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Custom Range Slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      cursor: pointer;
+      margin-top: -7px;
+      transition: transform 0.15s;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      cursor: pointer;
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    /* Print styles for LKPD */
+    @media print {
+      #sidebar, #mobile-header, .no-print {
+        display: none !important;
+      }
+      #main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- ==================== SPLASH / LANDING SCREEN ==================== -->
+  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col justify-between bg-gradient-to-br from-slate-900 via-sky-950 to-emerald-950 text-white overflow-y-auto transition-opacity duration-700">
+    <!-- Decorative SVG Background Landscape -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-30">
+      <svg viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover">
+        <circle cx="1150" cy="160" r="90" fill="#f97316" fill-opacity="0.6"/>
+        <circle cx="1150" cy="160" r="140" stroke="#f97316" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="8 8"/>
+        <!-- Mountains -->
+        <path d="M-50 650L280 280L580 650H-50Z" fill="#0f766e"/>
+        <path d="M350 650L740 210L1120 650H350Z" fill="#0369a1"/>
+        <path d="M880 650L1220 310L1540 650H880Z" fill="#047857"/>
+        <!-- Waves / Coastal -->
+        <path d="M0 640C240 600 480 680 720 640C960 600 1200 680 1440 640V800H0V640Z" fill="#0284c7" fill-opacity="0.6"/>
+        <path d="M0 690C300 730 600 650 900 690C1150 720 1300 670 1440 690V800H0V690Z" fill="#10b981" fill-opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- Top Badge -->
+    <header class="relative z-10 max-w-7xl mx-auto w-full px-6 pt-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2 rounded-full">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="text-xs sm:text-sm font-medium tracking-wide text-sky-100">Kurikulum Merdeka • IPS Kelas VIII Fase D (BSKAP 046/H/KR/2025)</span>
+      </div>
+      <div class="text-xs sm:text-sm text-emerald-300 font-semibold bg-emerald-950/60 border border-emerald-500/30 px-4 py-2 rounded-full">
+        <i class="fa-solid fa-school mr-1.5"></i> SMPN 41 Batam
+      </div>
+    </header>
+
+    <!-- Main Hero Content -->
+    <main class="relative z-10 max-w-6xl mx-auto px-6 py-10 grid lg:grid-cols-12 gap-10 items-center my-auto">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs sm:text-sm font-bold uppercase tracking-wider">
+          <i class="fa-solid fa-earth-asia"></i> Media Pembelajaran Interaktif (MPI)
+        </div>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-sky-200 to-emerald-300">DISASTER</span><br/>
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-teal-300 to-orange-400">EXPLORER</span>
+        </h1>
+        <p class="text-lg sm:text-2xl font-display font-semibold text-sky-100 leading-relaxed">
+          “Kenali Risikonya, Pahami Penyebabnya, Selamatkan Lingkungannya.”
+        </p>
+        <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Jelajahi hubungan antara aktivitas manusia, perubahan bentang alam, serta upaya mitigasi dan adaptasi bencana berbasis fenomena nyata di Indonesia dan kawasan pesisir Kota Batam – Kepulauan Riau.
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <button onclick="enterApp()" class="btn-glow w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-slate-950 font-extrabold text-base sm:text-lg shadow-xl shadow-emerald-950/50 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3 cursor-pointer">
+            <i class="fa-solid fa-rocket text-xl"></i>
+            <span>MULAI PETUALANGAN</span>
+          </button>
+          <button onclick="enterApp('simulasi')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+            <i class="fa-solid fa-flask-vial text-orange-400"></i>
+            <span>Lab Simulasi</span>
+          </button>
+        </div>
+
+        <!-- Feature Pills -->
+        <div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="text-emerald-400 font-bold text-lg">4 Bab</div>
+            <div class="text-xs text-slate-300">Materi Interaktif</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="text-sky-400 font-bold text-lg">5 Lab</div>
+            <div class="text-xs text-slate-300">Simulasi Eksperimen</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="text-orange-400 font-bold text-lg">Tarik Tambang</div>
+            <div class="text-xs text-slate-300">Game Edukasi</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="text-teal-300 font-bold text-lg">LKPD & Kuis</div>
+            <div class="text-xs text-slate-300">Evaluasi Otomatis</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Eco Illustration Card -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="animate-float relative w-full max-w-md bg-gradient-to-b from-white/15 to-white/5 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-2xl">
+          <!-- Custom SVG Environmental Ecosystem Illustration -->
+          <svg viewBox="0 0 400 280" class="w-full h-auto rounded-2xl bg-gradient-to-b from-sky-400/30 to-emerald-900/40 p-2" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sun & Clouds -->
+            <circle cx="320" cy="55" r="26" fill="#fb923c"/>
+            <path d="M75 65 Q90 45 110 55 Q125 40 145 55 Q160 55 160 70 L70 70 Q60 65 75 65Z" fill="#ffffff" opacity="0.85"/>
+            <!-- Mountain & Forest -->
+            <polygon points="20,210 120,85 220,210" fill="#0f766e"/>
+            <polygon points="130,210 245,70 365,210" fill="#0369a1"/>
+            <!-- Trees (Forest) -->
+            <g fill="#10b981">
+              <polygon points="65,205 80,165 95,205"/>
+              <polygon points="95,205 112,155 129,205"/>
+              <polygon points="135,205 150,170 165,205"/>
+            </g>
+            <!-- City Skyline -->
+            <rect x="215" y="155" width="22" height="55" rx="2" fill="#e2e8f0"/>
+            <rect x="242" y="140" width="26" height="70" rx="2" fill="#cbd5e1"/>
+            <rect x="273" y="165" width="20" height="45" rx="2" fill="#94a3b8"/>
+            <!-- Coastal Mangroves -->
+            <circle cx="320" cy="195" r="14" fill="#059669"/>
+            <circle cx="342" cy="198" r="12" fill="#10b981"/>
+            <rect x="318" y="202" width="4" height="12" fill="#78350f"/>
+            <rect x="340" y="204" width="4" height="10" fill="#78350f"/>
+            <!-- River & Sea -->
+            <path d="M0 210 Q100 200 200 212 T400 210 L400 280 L0 280 Z" fill="#0284c7"/>
+            <path d="M0 235 Q120 225 240 238 T400 235 L400 280 L0 280 Z" fill="#0369a1"/>
+            <!-- Shield Icon Badge -->
+            <g transform="translate(172, 108)">
+              <path d="M28 0 L56 12 V32 C56 48 44 60 28 66 C12 60 0 48 0 32 V12 L28 0 Z" fill="#10b981" stroke="#ffffff" stroke-width="3"/>
+              <path d="M18 33 L25 40 L40 24" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </g>
+          </svg>
+
+          <div class="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-600 flex items-center justify-center font-display font-bold text-white text-lg shadow-md">
+                LI
+              </div>
+              <div>
+                <p class="text-xs text-sky-300 uppercase tracking-wider font-semibold">Pengembang MPI</p>
+                <p class="text-sm font-bold text-white">Lalu Ismayadi, S.Pd.</p>
+                <p class="text-xs text-slate-300">Guru IPS • SMPN 41 Batam</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-xs font-semibold">
+              Edisi 2025/2026
+            </span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="relative z-10 text-center text-xs text-slate-400 pb-5 px-4">
+      Referensi Utama: Buku IPS SMP/MTs Kelas VIII Edisi Revisi 2025 (Supardi dkk., Kemendikdasmen) • Data Resmi BNPB, BMKG, InaRISK, KLHK, PVMBG & ESDM
+    </footer>
+  </div>
+
+  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- Mobile Header -->
+    <header id="mobile-header" class="lg:hidden sticky top-0 z-30 bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-sky-500 flex items-center justify-center text-slate-950 font-extrabold">
+          <i class="fa-solid fa-earth-asia"></i>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-sm tracking-wide block leading-none">DISASTER EXPLORER</span>
+          <span class="text-[11px] text-emerald-400">IPS Kelas VIII • Fase D</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="mobile-xp-badge" class="text-xs font-bold bg-orange-500/20 text-orange-300 border border-orange-500/40 px-2.5 py-1 rounded-full">
+          0 XP
+        </span>
+        <button onclick="toggleSidebar()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white focus:outline-none" aria-label="Buka Menu">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-slate-900 text-slate-200 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl border-r border-slate-800">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div onclick="navigateTo('beranda')" class="flex items-center gap-3 cursor-pointer group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-sky-500 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-extrabold text-white text-base tracking-tight leading-tight">DISASTER EXPLORER</h2>
+            <p class="text-[11px] text-emerald-400 font-medium">IPS VIII • SMPN 41 Batam</p>
+          </div>
+        </div>
+        <button onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-white p-1.5">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Progress & Gamification Mini Widget -->
+      <div class="px-4 py-3 bg-slate-800/60 border-b border-slate-800">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-slate-300 font-medium">Progres Belajar</span>
+          <span id="sidebar-progress-text" class="font-bold text-emerald-400">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+          <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div class="mt-2 flex items-center justify-between text-[11px]">
+          <span class="text-orange-300 font-semibold"><i class="fa-solid fa-star mr-1"></i><span id="sidebar-xp">0</span> XP</span>
+          <span id="sidebar-rank" class="text-sky-300 font-medium">Penjelajah Pemula</span>
+        </div>
+      </div>
+
+      <!-- 16 Menu Items -->
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-3 space-y-1 text-sm">
+        <!-- Rendered dynamically via JS -->
+      </nav>
+
+      <!-- Bottom Splash Button -->
+      <div class="p-3 border-t border-slate-800">
+        <button onclick="showSplash()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+          <i class="fa-solid fa-house-chimney"></i> Halaman Pembuka
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+      <!-- Top Breadcrumb & Quick Actions -->
+      <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3 bg-white px-5 py-3.5 rounded-2xl shadow-xs border border-slate-200/80">
+        <div class="flex items-center gap-2.5 text-sm">
+          <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 font-bold text-xs">IPS Fase D</span>
+          <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+          <span id="current-section-title" class="font-display font-bold text-slate-800">Beranda</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="navigateTo('simulasi')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-flask"></i> Simulasi
+          </button>
+          <button onclick="navigateTo('game')" class="px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-gamepad"></i> Game Tarik Tambang
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic View Container -->
+      <div id="view-container" class="transition-all duration-300">
+        <!-- Sections rendered dynamically here -->
+      </div>
+
+      <!-- Footer -->
+      <footer class="no-print mt-12 pt-6 border-t border-slate-200 text-center sm:flex sm:items-center sm:justify-between text-xs text-slate-500 gap-4">
+        <p>© 2025/2026 <strong>DISASTER EXPLORER</strong> – Dikembangkan oleh <strong>Lalu Ismayadi, S.Pd.</strong> (SMPN 41 Batam)</p>
+        <p class="mt-2 sm:mt-0">Selaras CP IPS Fase D (BSKAP No. 046/H/KR/2025) & Buku IPS Kelas VIII Revisi 2025</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Custom Toast Notification (No alert() used anywhere) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm">
+      <div id="toast-icon" class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <p id="toast-message" class="text-sm font-medium leading-snug">Notifikasi</p>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE & DATA KURIKULUM LENGKAP
+    // =========================================================================
+    const MENU_ITEMS = [
+      { id: 'beranda', label: '1. Beranda', icon: 'fa-house', badge: '' },
+      { id: 'tujuan', label: '2. Identitas & Tujuan', icon: 'fa-bullseye', badge: '' },
+      { id: 'apersepsi', label: '3. Apersepsi & Motivasi', icon: 'fa-lightbulb', badge: '' },
+      { id: 'petakonsep', label: '4. Peta Konsep', icon: 'fa-diagram-project', badge: 'Interaktif' },
+      { id: 'materi', label: '5. Materi Pembelajaran', icon: 'fa-book-open', badge: '4 Bab' },
+      { id: 'video', label: '6. Video Pembelajaran', icon: 'fa-circle-play', badge: '' },
+      { id: 'simulasi', label: '7. Simulasi Bencana', icon: 'fa-sliders', badge: '5 Lab' },
+      { id: 'game', label: '8. Game Edukasi', icon: 'fa-trophy', badge: 'Seru!' },
+      { id: 'flashcard', label: '9. Flash Card', icon: 'fa-layer-group', badge: '' },
+      { id: 'presentasi', label: '10. Media Presentasi', icon: 'fa-person-chalkboard', badge: '' },
+      { id: 'lkpd', label: '11. LKPD Digital', icon: 'fa-file-pen', badge: '' },
+      { id: 'kuis', label: '12. Kuis & Asesmen', icon: 'fa-clipboard-check', badge: '10 Soal' },
+      { id: 'refleksi', label: '13. Refleksi Belajar', icon: 'fa-heart-pulse', badge: '' },
+      { id: 'glosarium', label: '14. Glosarium', icon: 'fa-spell-check', badge: '' },
+      { id: 'referensi', label: '15. Referensi & Pustaka', icon: 'fa-book-bookmark', badge: '' },
+      { id: 'profil', label: '16. Profil Pengembang', icon: 'fa-id-card', badge: '' },
+    ];
+
+    const appState = {
+      currentMenu: 'beranda',
+      xp: 0,
+      completedBab: [],
+      quizScore: null,
+      activeBab: 1,
+      activeSubBab2: 0,
+      activeSim: 1,
+      simRunning: true,
+      slideIndex: 0,
+      flashIndex: 0,
+      flashFlipped: false,
+      selectedNode: 0
+    };
+
+    // Data 4 Bab Materi Lengkap sesuai Kurikulum Merdeka & Konteks Batam-Kepri
+    const MATERI_DATA = {
+      1: {
+        bab: 'BAB 1',
+        title: 'Memahami Bencana & Hubungan Manusia dengan Lingkungan',
+        subtitle: 'Membedakan faktor pemicu alami dan peningkatan risiko bencana akibat aktivitas manusia.',
+        pemantik: 'Apakah setiap peristiwa alam ekstrem seperti hujan lebat atau gempa bumi otomatis menjadi bencana jika terjadi di pulau tak berpenghuni? Mengapa wilayah permukiman padat lebih rentan mengalami kerugian besar?',
+        penjelasan: `
+          <p class="mb-3">Menurut <strong>Undang-Undang Nomor 24 Tahun 2007 tentang Penanggulangan Bencana</strong> dan rujukan resmi <strong>BNPB</strong>, <strong>bencana</strong> adalah peristiwa atau rangkaian peristiwa yang mengancam dan mengganggu kehidupan dan penghidupan masyarakat yang disebabkan, baik oleh faktor alam dan/atau faktor nonalam maupun faktor manusia sehingga mengakibatkan timbulnya korban jiwa manusia, kerusakan lingkungan, kerugian harta benda, dan dampak psikologis.</p>
+          <p class="mb-3">Dalam kajian ilmu kebencanaan (InaRISK BNPB), tingkat risiko bencana ditentukan oleh interaksi tiga komponen utama: <strong>Risiko = (Bahaya × Kerentanan) / Kapasitas</strong>.</p>
+          <div class="grid sm:grid-cols-2 gap-3 my-4">
+            <div class="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
+              <h5 class="font-bold text-orange-800 text-sm mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Bahaya (Hazard)</h5>
+              <p class="text-xs text-slate-700">Fenomena alam atau aktivitas manusia yang berpotensi merusak (contoh: curah hujan ekstrem, gelombang pasang, penggundulan hutan).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+              <h5 class="font-bold text-rose-800 text-sm mb-1"><i class="fa-solid fa-house-crack mr-1"></i> Kerentanan (Vulnerability)</h5>
+              <p class="text-xs text-slate-700">Kondisi fisik, sosial, ekonomi, atau lingkungan yang melemahkan ketahanan masyarakat (contoh: rumah di bantaran sungai/lereng curam).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <h5 class="font-bold text-emerald-800 text-sm mb-1"><i class="fa-solid fa-shield-heart mr-1"></i> Kapasitas (Capacity)</h5>
+              <p class="text-xs text-slate-700">Kemampuan masyarakat dan pemerintah untuk mencegah, mengurangi, dan pulih dari dampak bencana (contoh: sistem peringatan dini, hutan mangrove sehat).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+              <h5 class="font-bold text-sky-800 text-sm mb-1"><i class="fa-solid fa-scale-balanced mr-1"></i> Catatan Ilmiah Penting</h5>
+              <p class="text-xs text-slate-700"><strong>Tidak semua bencana alam disebabkan manusia</strong> (misal: gempa tektonik & letusan gunung api murni proses geologis), namun <strong>aktivitas manusia memperparah kerentanan dan risiko</strong> bencana hidrometeorologi!</p>
+            </div>
+          </div>
+          <h4 class="font-bold text-slate-800 mt-4 mb-2">Klasifikasi Jenis Bencana (UU No. 24 Tahun 2007):</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+            <li><strong>Bencana Alam:</strong> Diakibatkan oleh peristiwa alam, seperti gempa bumi, tsunami, gunung meletus, banjir, kekeringan, angin topan, dan tanah longsor.</li>
+            <li><strong>Bencana Nonalam:</strong> Diakibatkan oleh peristiwa nonalam seperti gagal teknologi, gagal modernisasi, epidemi, dan wabah penyakit.</li>
+            <li><strong>Bencana Sosial:</strong> Diakibatkan oleh peristiwa yang disebabkan oleh manusia meliputi konflik sosial antarkelompok atau antarkomunitas masyarakat, dan teror.</li>
+          </ul>
+        `,
+        fenomenaNasional: 'Data BNPB menunjukkan bahwa lebih dari 90% kejadian bencana di Indonesia dalam beberapa tahun terakhir didominasi oleh bencana hidrometeorologi (banjir, cuaca ekstrem, tanah longsor, serta kebakaran hutan dan lahan) yang sangat dipengaruhi oleh perubahan tutupan lahan dan perubahan iklim.',
+        konteksBatam: 'Kota Batam sebagai pulau industri dan perdagangan yang berkembang pesat memiliki karakteristik wilayah perbukitan, daerah tangkapan air waduk (seperti Waduk Duriangkang dan Muka Kuning), serta garis pantai yang luas. Perubahan bentang alam akibat pematangan lahan (cut and fill) dan penyempitan drainase berpotensi meningkatkan kerentanan genangan banjir saat hujan lebat bersamaan dengan pasang laut (rob).',
+        rangkuman: [
+          'Bencana terjadi ketika bahaya bertemu dengan kerentanan dan rendahnya kapasitas masyarakat.',
+          'Bencana dibagi menjadi bencana alam, bencana nonalam, dan bencana sosial.',
+          'Proses geologis seperti gempa bumi adalah fenomena alam murni, tetapi kerusakan lingkungan oleh manusia memperbesar risiko banjir, longsor, dan abrasi.'
+        ],
+        quizMini: {
+          q: 'Manakah pernyataan ilmiah yang paling tepat mengenai hubungan aktivitas manusia dan bencana alam?',
+          options: [
+            'Semua gempa bumi dan letusan gunung api disebabkan oleh penebangan hutan.',
+            'Aktivitas manusia tidak berpengaruh sama sekali terhadap terjadinya banjir.',
+            'Proses alam menjadi pemicu bahaya, sedangkan aktivitas manusia yang merusak lingkungan memperbesar kerentanan dan risiko bencana.',
+            'Kapasitas masyarakat yang tinggi akan memperbesar dampak kerusakan bencana.'
+          ],
+          answer: 2
+        }
+      },
+      2: {
+        bab: 'BAB 2',
+        title: 'Aktivitas Manusia dan Peningkatan Potensi Bencana (A – G)',
+        subtitle: 'Eksplorasi 7 aktivitas manusia utama yang mengubah ekosistem darat dan pesisir.',
+        pemantik: 'Perhatikan lingkungan di sekitar tempat tinggalmu di Batam! Bagaimana perbedaan aliran air hujan yang jatuh di atas tanah berumput dibandingkan air hujan yang jatuh di atas jalan aspal atau beton?',
+        subMateri: [
+          {
+            kode: '2A',
+            judul: 'A. Deforestasi (Penggundulan Hutan)',
+            icon: 'fa-tree',
+            color: 'emerald',
+            isi: `
+              <p class="mb-2"><strong>Deforestasi</strong> adalah perubahan kondisi penutupan lahan dari berhutan menjadi tidak berhutan secara permanen akibat penebangan liar, pembukaan lahan skala besar, atau perambahan kawasan hutan lindung.</p>
+              <p class="mb-2"><strong>Proses Terjadinya Risiko:</strong> Tajuk pohon berfungsi menahan laju butiran hujan (intersepsi), sedangkan akar pohon mengikat butiran tanah dan menciptakan pori-pori untuk <strong>infiltrasi</strong> (peresapan air ke dalam tanah). Ketika hutan gundul, air hujan langsung menghantam tanah, mengikis lapisan tanah subur (erosi), meningkatkan <strong>limpasan permukaan (run-off)</strong> menuju sungai secara drastis, serta melemahkan ikatan tanah di lereng sehingga memicu <strong>banjir bandang dan tanah longsor</strong>.</p>
+              <p><strong>Upaya Rehabilitasi:</strong> Reboisasi (penanaman kembali hutan lindung), penghijauan, tebang pilih tanam Indonesia (TPTI), dan perlindungan daerah tangkapan air (catchment area).</p>
+            `,
+            konteksBatam: 'Di Batam, menjaga kelestarian hutan lindung di sekitar daerah tangkapan air (DTA) Waduk Duriangkang, Sei Harapan, dan Nongsa sangat vital karena Batam tidak memiliki sungai besar alami dan bergantung pada waduk tadah hujan untuk air bersih.'
+          },
+          {
+            kode: '2B',
+            judul: 'B. Alih Fungsi Lahan',
+            icon: 'fa-city',
+            color: 'sky',
+            isi: `
+              <p class="mb-2"><strong>Alih fungsi lahan</strong> adalah perubahan penggunaan lahan dari kawasan hijau/resapan atau pertanian menjadi kawasan permukiman, perkantoran, pusat perbelanjaan, maupun kawasan industri.</p>
+              <p class="mb-2"><strong>Dampak terhadap Lingkungan Perkotaan:</strong> Permukaan tanah tertutup lapisan kedap air (beton, aspal, paving). Koefisien limpasan meningkat tajam—hingga lebih dari 80% air hujan mengalir di permukaan dan tidak meresap menjadi cadangan air tanah. Akibatnya, saat hujan lebat berdurasi lama, saluran drainase kota meluap menjadi <strong>genangan dan banjir perkotaan</strong>, sementara di musim kemarau terjadi krisis air bersih.</p>
+              <p><strong>Solusi Tata Ruang:</strong> Penerapan kewajiban Ruang Terbuka Hijau (RTH) minimal 30% di wilayah perkotaan sesuai UU Penataan Ruang, pembuatan sumur resapan, dan lubang biopori.</p>
+            `,
+            konteksBatam: 'Pertumbuhan kawasan permukiman dan industri di wilayah Batu Aji, Sagulung, Batam Kota, dan Sekupang membutuhkan penataan RTH dan kolam retensi agar limpasan air hujan dari kawasan terbangun tidak membebani saluran utama.'
+          },
+          {
+            kode: '2C',
+            judul: 'C. Pertambangan & Pematangan Lahan',
+            icon: 'fa-hill-rockslide',
+            color: 'amber',
+            isi: `
+              <p class="mb-2"><strong>Aktivitas pertambangan</strong> (seperti penambangan pasir, batuan/kuari, bauksit, maupun timah) mengubah bentang alam secara ekstrem melalui pengupasan lapisan tanah pucuk (topsoil) dan penggalian lubang-lubang besar.</p>
+              <p class="mb-2"><strong>Potensi Bencana:</strong> Hilangnya vegetasi penutup dan terbentuknya tebing galian yang curam menyebabkan lereng kehilangan kestabilan, sehingga sangat rentan mengalami <strong>tanah longsor</strong> dan erosi berat. Selain itu, sedimen lumpur mencemari sungai dan memperdangkal dasar sungai sehingga kapasitas tampung sungai berkurang.</p>
+              <p><strong>Upaya Pemulihan:</strong> Kewajiban <strong>reklamasi</strong> (penataan kembali lahan bekas tambang agar stabil) dan <strong>rehabilitasi</strong> (penanaman kembali vegetasi penutup tanah) sesuai regulasi Kementerian ESDM dan KLHK.</p>
+            `,
+            konteksBatam: 'Aktivitas pemotongan bukit (cut and fill) dan penambangan pasir darat ilegal di beberapa titik di Kepulauan Riau dapat memicu longsor tebing tanah bauksit merah saat musim hujan (angin musim utara) serta pendangkalan saluran air.'
+          },
+          {
+            kode: '2D',
+            judul: 'D. Sampah dan Penyumbatan Drainase',
+            icon: 'fa-trash-can',
+            color: 'rose',
+            isi: `
+              <p class="mb-2">Pertumbuhan penduduk perkotaan menghasilkan peningkatan volume <strong>sampah rumah tangga</strong>, terutama sampah plastik sekali pakai yang sulit terurai secara alami.</p>
+              <p class="mb-2"><strong>Hubungan Sampah dan Banjir Perkotaan:</strong> Kebiasaan membuang sampah ke parit, selokan, dan sungai menyebabkan penyumbatan pada gorong-gorong, pintu air, serta pendangkalan dasar saluran. Akibatnya, kapasitas daya tampung drainase menyusut drastis. Meski curah hujan tergolong sedang, air tidak dapat mengalir lancar menuju laut dan meluap menggenangi jalan raya serta permukiman warga.</p>
+              <p><strong>Solusi Pengelolaan:</strong> Penerapan prinsip <strong>3R (Reduce, Reuse, Recycle)</strong>, bank sampah sekolah dan masyarakat, pembersihan drainase rutin (gotong royong), serta penegakan peraturan larangan membuang sampah sembarangan.</p>
+            `,
+            konteksBatam: 'Di sejumlah titik rendah di Batam seperti kawasan Nagoya, Jodoh, dan Simpang Kabil, penyumbatan sampah plastik dan sedimentasi pasir di saluran drainase sering menjadi faktor utama lambatnya air surut setelah hujan deras.'
+          },
+          {
+            kode: '2E',
+            judul: 'E. Eksploitasi Air Tanah Berlebihan',
+            icon: 'fa-water',
+            color: 'cyan',
+            isi: `
+              <p class="mb-2"><strong>Eksploitasi air tanah</strong> terjadi ketika pengambilan air dari akuifer bawah tanah menggunakan sumur bor dalam dilakukan secara berlebihan melebihi kemampuan alam untuk mengisinya kembali.</p>
+              <p class="mb-2"><strong>Dampak Geologis & Pesisir:</strong> Penurunan muka air tanah menyebabkan rongga-rongga di lapisan sedimen bawah tanah mengempis sehingga memicu <strong>penurunan permukaan tanah (land subsidence)</strong>. Di wilayah pesisir, penurunan muka tanah yang disertai kenaikan muka air laut memperparah risiko <strong>banjir rob (pasang laut)</strong> serta menyebabkan <strong>intrusi air laut</strong> (air sumur menjadi asin dan tidak layak konsumsi).</p>
+              <p><strong>Pencegahan:</strong> Pengendalian izin pengeboran air tanah dalam, pemanfaatan air permukaan yang diolah secara berkelanjutan, dan pemanenan air hujan (rainwater harvesting).</p>
+            `,
+            konteksBatam: 'Sebagai wilayah kepulauan yang dikelilingi laut, pengelolaan sumber daya air di pulau-pulau kecil sekitar Batam sangat memperhatikan keseimbangan antara air hujan di waduk dan pencegahan intrusi air laut ke lapisan air tanah.'
+          },
+          {
+            kode: '2F',
+            judul: 'F. Kerusakan Ekosistem Mangrove',
+            icon: 'fa-seedling',
+            color: 'teal',
+            isi: `
+              <p class="mb-2"><strong>Hutan mangrove (bakau)</strong> adalah ekosistem hutan khas wilayah pasang surut pantai tropis yang memiliki sistem perakaran tunjang rapat dan kokoh.</p>
+              <p class="mb-2"><strong>Fungsi Vital Mangrove:</strong> Sebagai sabuk hijau (green belt) pemecah energi gelombang laut dan angin kencang, penangkap sedimen untuk mencegah erosi pantai, habitat pemijahan ikan/kepiting, serta penyerap karbon biru (blue carbon) yang sangat efektif.</p>
+              <p><strong>Dampak Kerusakan Mangrove:</strong> Alih fungsi hutan mangrove menjadi permukiman pesisir, pelabuhan tanpa sabuk hijau, atau penebangan untuk arang secara liar menghilangkan benteng alami pantai. Akibatnya, wilayah pesisir sangat rentan mengalami <strong>abrasi pantai</strong>, banjir rob, dan kerusakan berat saat terjadi gelombang pasang atau badai tropis.</p>
+            `,
+            konteksBatam: 'Kawasan pesisir Batam seperti di Nongsa, Setokok, Rempang, Galang, dan Tanjung Piayu memiliki ekosistem mangrove yang sangat penting. Program penanaman kembali mangrove oleh komunitas pemuda, sekolah, dan pemerintah menjadi garda terdepan menahan abrasi pesisir Batam.'
+          },
+          {
+            kode: '2G',
+            judul: 'G. Kebakaran Hutan dan Lahan (Karhutla)',
+            icon: 'fa-fire',
+            color: 'orange',
+            isi: `
+              <p class="mb-2"><strong>Kebakaran hutan dan lahan (Karhutla)</strong> di Indonesia sebagian besar dipicu oleh aktivitas manusia, terutama pembukaan lahan dengan cara membakar (land clearing) yang murah namun tidak terkendali, serta kelalaian membuang puntung rokok atau membakar sampah di dekat semak kering saat musim kemarau.</p>
+              <p class="mb-2"><strong>Dampak Multidimensi:</strong> Kabut asap tebal memicu penyakit infeksi saluran pernapasan akut (ISPA), melumpuhkan transportasi udara dan laut, meliburkan sekolah, merusak keanekaragaman hayati, serta melepaskan emisi gas rumah kaca besar-besaran yang mempercepat pemanasan global.</p>
+              <p><strong>Upaya Pencegahan:</strong> Pembukaan lahan tanpa bakar (PLTB), pembasahan lahan gambut (sekat kanal), patroli terpadu Manggala Agni/BNPB/BPBD, dan peringatan dini titik panas (hotspot) dari BMKG & KLHK.</p>
+            `,
+            konteksBatam: 'Pada musim kemarau yang disertai angin kencang di Batam, kebakaran semak belukar dan lahan terbuka sering terjadi di kawasan perbukitan dan pinggir jalan. Asapnya mengganggu jarak pandang lalu lintas dan kualitas udara warga sekitar.'
+          }
+        ],
+        fenomenaNasional: 'Berdasarkan pemantauan KLHK dan BNPB, degradasi daerah aliran sungai (DAS) di pulau-pulau padat penduduk serta alih fungsi ekosistem mangrove pesisir meningkatkan kerentanan wilayah terhadap banjir bandang dan abrasi.',
+        konteksBatam: 'Keseimbangan antara pembangunan Batam sebagai kawasan ekonomi strategis dengan pelestarian hutan tadah hujan, pengelolaan sampah perkotaan, dan sabuk hijau mangrove pesisir menjadi kunci ketangguhan Kota Batam.',
+        rangkuman: [
+          'Tujuh aktivitas manusia utama yang meningkatkan risiko bencana: deforestasi, alih fungsi lahan, pertambangan tak terkendali, sampah di drainase, eksploitasi air tanah, kerusakan mangrove, dan karhutla.',
+          'Semua aktivitas tersebut menurunkan daya dukung dan daya tampung lingkungan.',
+          'Pelestarian mangrove dan daerah tangkapan air waduk adalah prioritas utama mitigasi di Batam.'
+        ],
+        quizMini: {
+          q: 'Mengapa kerusakan hutan mangrove di kawasan pesisir dapat meningkatkan risiko abrasi pantai?',
+          options: [
+            'Karena mangrove membuat air laut menjadi semakin asin.',
+            'Karena akar mangrove berfungsi meredam energi gelombang laut dan mengikat sedimen pantai.',
+            'Karena hilangnya mangrove memicu gempa tektonik di dasar laut.',
+            'Karena pohon mangrove menyerap seluruh air hujan di perkotaan.'
+          ],
+          answer: 1
+        }
+      },
+      3: {
+        bab: 'BAB 3',
+        title: 'Dampak Bencana terhadap Kehidupan Masyarakat',
+        subtitle: 'Menganalisis keterkaitan dampak bencana di bidang lingkungan, sosial, ekonomi, pendidikan, kesehatan, dan infrastruktur.',
+        pemantik: 'Ketika sebuah wilayah dilanda banjir besar selama berhari-hari, kerugian apa saja yang dialami warga selain terendamnya rumah tempat tinggal?',
+        penjelasan: `
+          <p class="mb-4">Bencana yang diperparah oleh kerusakan lingkungan menimbulkan efek berantai (domino effect) pada berbagai aspek kehidupan manusia:</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-3"><i class="fa-solid fa-leaf"></i></div>
+              <h4 class="font-bold text-slate-800 text-sm mb-1.5">1. Dampak Lingkungan</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Hilangnya keanekaragaman hayati, pencemaran sumber air bersih oleh lumpur dan limbah, erosi tanah subur, serta kerusakan ekosistem pesisir dan terumbu karang akibat sedimentasi.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+              <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center mb-3"><i class="fa-solid fa-people-group"></i></div>
+              <h4 class="font-bold text-slate-800 text-sm mb-1.5">2. Dampak Kehidupan Sosial</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Warga terpaksa mengungsi, terganggunya interaksi sosial kemasyarakatan, munculnya trauma psikologis (terutama pada anak-anak dan lansia), serta meningkatnya kerentanan sosial.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center mb-3"><i class="fa-solid fa-coins"></i></div>
+              <h4 class="font-bold text-slate-800 text-sm mb-1.5">3. Dampak Ekonomi Masyarakat</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Terhentinya kegiatan perdagangan, industri, pertanian, dan perikanan nelayan; kerusakan harta benda; hilangnya mata pencaharian sementara; hingga kenaikan harga bahan pokok akibat gangguan distribusi.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-3"><i class="fa-solid fa-graduation-cap"></i></div>
+              <h4 class="font-bold text-slate-800 text-sm mb-1.5">4. Dampak Pendidikan</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Kegiatan belajar mengajar terhenti karena gedung sekolah terendam banjir, rusak akibat longsor/angin kencang, digunakan sebagai posko pengungsian, atau terganggu kabut asap karhutla.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+              <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center mb-3"><i class="fa-solid fa-kit-medical"></i></div>
+              <h4 class="font-bold text-slate-800 text-sm mb-1.5">5. Dampak Kesehatan</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Munculnya penyakit pascabanjir seperti diare, penyakit kulit, leptospirosis, demam berdarah (DBD), serta gangguan ISPA dan asma akibat kabut asap kebakaran lahan.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-100 border border-slate-300">
+              <div class="w-10 h-10 rounded-xl bg-slate-700 text-white flex items-center justify-center mb-3"><i class="fa-solid fa-road-bridge"></i></div>
+              <h4 class="font-bold text-slate-800 text-sm mb-1.5">6. Dampak Infrastruktur & Keberlanjutan</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Rusaknya jalan raya, jembatan terputus, jaringan listrik dan telekomunikasi padam, serta menurunnya kualitas hidup generasi mendatang jika kerusakan lingkungan tidak segera dipulihkan.</p>
+            </div>
+          </div>
+        `,
+        fenomenaNasional: 'Menurut kajian ekonomi kebencanaan BNPB dan Kementerian PPN/Bappenas, kerugian ekonomi akibat bencana hidrometeorologi setiap tahun mencapai puluhan triliun rupiah dan dapat menghambat pencapaian Tujuan Pembangunan Berkelanjutan (SDGs).',
+        konteksBatam: 'Jika jalur transportasi utama di Batam tergenang banjir atau tertutup longsor, mobilitas pekerja kawasan industri, distribusi logistik pelabuhan, serta perjalanan peserta didik menuju sekolah akan terhambat secara signifikan.',
+        rangkuman: [
+          'Bencana tidak hanya merusak fisik lingkungan, tetapi juga melumpuhkan roda ekonomi, pendidikan, kesehatan, dan jaringan infrastruktur.',
+          'Kelompok rentan seperti anak-anak, lansia, penyandang disabilitas, dan warga berpenghasilan rendah paling merasakan dampak bencana.'
+        ],
+        quizMini: {
+          q: 'Terhentinya operasional pabrik dan terhambatnya pengiriman barang akibat jalan utama terendam banjir termasuk dampak bencana di bidang...',
+          options: [
+            'Ekonomi dan infrastruktur',
+            'Geologi dan astronomi',
+            'Kesenian dan olahraga',
+            'Arkeologi dan sejarah'
+          ],
+          answer: 0
+        }
+      },
+      4: {
+        bab: 'BAB 4',
+        title: 'Mitigasi dan Adaptasi Bencana',
+        subtitle: 'Strategi pengurangan risiko bencana secara struktural, nonstruktural, serta peran aktif pelajar.',
+        pemantik: 'Apa perbedaan antara tindakan membangun tanggul pemecah ombak dengan kegiatan edukasi kesiapsiagaan bencana di sekolah? Mengapa keduanya harus berjalan beriringan?',
+        penjelasan: `
+          <p class="mb-3">Berdasarkan UU No. 24 Tahun 2007, <strong>mitigasi bencana</strong> adalah serangkaian upaya untuk mengurangi risiko bencana, baik melalui pembangunan fisik maupun penyadaran dan peningkatan kemampuan menghadapi ancaman bencana. Sedangkan <strong>adaptasi</strong> adalah penyesuaian sistem alam atau manusia terhadap perubahan iklim dan lingkungan yang sedang atau akan terjadi.</p>
+          <div class="grid md:grid-cols-2 gap-4 my-4">
+            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+              <h4 class="font-bold text-sky-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-helmet-safety text-sky-600"></i> Mitigasi Struktural (Fisik)</h4>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
+                <li>Pembangunan kolam retensi, waduk pengendali banjir, dan normalisasi drainase kota.</li>
+                <li>Pembuatan terasering dan dinding penahan tanah (talud) pada lereng rawan longsor.</li>
+                <li>Pembangunan pemecah gelombang (breakwater) yang dipadukan dengan sabuk hijau mangrove.</li>
+                <li>Pembuatan sumur resapan dan lubang biopori di permukiman dan sekolah.</li>
+                <li>Pemasangan alat <strong>Sistem Peringatan Dini (Early Warning System / EWS)</strong> cuaca ekstrem oleh BMKG & BNPB.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <h4 class="font-bold text-emerald-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-users-gear text-emerald-600"></i> Mitigasi Nonstruktural (Nonfisik)</h4>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
+                <li><strong>Penataan Ruang (RTRW):</strong> Melarang pendirian bangunan di sempadan sungai, kawasan lindung waduk, dan lereng sangat curam.</li>
+                <li><strong>Pendidikan Kebencanaan:</strong> Program <em>Satuan Pendidikan Aman Bencana (SPAB)</em>, simulasi evakuasi sekolah, dan literasi lingkungan.</li>
+                <li><strong>Reboisasi & Restorasi Mangrove:</strong> Gerakan menanam pohon bersama masyarakat dan komunitas.</li>
+                <li><strong>Pengelolaan Sampah Berkelanjutan:</strong> Gerakan sekolah bebas sampah plastik, pilah sampah, dan bank sampah.</li>
+                <li><strong>Kesiapsiagaan Keluarga:</strong> Menyiapkan Tas Siaga Bencana (dokumen penting, obat P3K, senter, air minum, peluit).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-orange-50 border border-orange-200 mt-3">
+            <h4 class="font-bold text-orange-900 text-sm mb-1.5"><i class="fa-solid fa-handshake-angle mr-1.5"></i> Sinergi Pentahelix Penanggulangan Bencana (BNPB)</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">Penanggulangan bencana membutuhkan kolaborasi 5 unsur (<strong>Pentahelix</strong>): <strong>Pemerintah</strong> (kebijakan & infrastruktur), <strong>Masyarakat</strong> (kesadaran & gotong royong), <strong>Akademisi/Sekolah</strong> (riset & edukasi), <strong>Dunia Usaha</strong> (CSR lingkungan & kepatuhan AMDAL), serta <strong>Media Massa</strong> (penyebaran informasi peringatan dini yang akurat).</p>
+          </div>
+        `,
+        fenomenaNasional: 'Pemerintah melalui BNPB dan Kemendikdasmen terus memperkuat program Satuan Pendidikan Aman Bencana (SPAB) dan aplikasi pemetaan risiko InaRISK agar masyarakat dapat mengecek potensi bahaya di sekitar tempat tinggalnya secara mandiri.',
+        konteksBatam: 'Di SMPN 41 Batam dan sekolah-sekolah di Kepulauan Riau, peserta didik dapat berperan nyata melalui program Sekolah Adiwiyata, pemilahan sampah kelas, pembuatan biopori di halaman sekolah, serta kampanye pelestarian hutan mangrove dan daerah tangkapan air waduk.',
+        rangkuman: [
+          'Mitigasi struktural berfokus pada rekayasa fisik dan infrastruktur pelindung, sedangkan mitigasi nonstruktural berfokus pada regulasi tata ruang, edukasi, dan perilaku masyarakat.',
+          'Kolaborasi Pentahelix dan kesiapsiagaan sejak bangku sekolah membentuk masyarakat tangguh bencana.'
+        ],
+        quizMini: {
+          q: 'Pembuatan peraturan daerah tentang larangan membangun rumah di daerah resapan waduk dan kegiatan simulasi evakuasi di sekolah termasuk jenis mitigasi...',
+          options: [
+            'Mitigasi struktural',
+            'Mitigasi nonstruktural',
+            'Eksploitasi sumber daya',
+            'Reklamasi pertambangan'
+          ],
+          answer: 1
+        }
+      }
+    };
+
+    // Data Peta Konsep Interaktif
+    const MINDMAP_NODES = [
+      {
+        id: 0,
+        title: '1. Aktivitas Manusia',
+        color: 'from-orange-500 to-amber-500',
+        badgeColor: 'bg-orange-100 text-orange-800',
+        icon: 'fa-person-digging',
+        summary: 'Tindakan manusia yang mengeksploitasi alam tanpa memperhatikan daya dukung lingkungan.',
+        points: [
+          'Deforestasi & penebangan liar di daerah tangkapan air',
+          'Alih fungsi lahan hijau menjadi beton/permukiman padat',
+          'Pertambangan & pemotongan bukit tanpa reklamasi',
+          'Membuang sampah ke saluran drainase dan sungai',
+          'Pengambilan air tanah berlebihan & pembukaan lahan dengan membakar'
+        ]
+      },
+      {
+        id: 1,
+        title: '2. Perubahan Lingkungan',
+        color: 'from-amber-500 to-yellow-500',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        icon: 'fa-temperature-arrow-up',
+        summary: 'Degradasi ekosistem yang menurunkan kemampuan alam menyerap air dan menahan erosi.',
+        points: [
+          'Berkurangnya infiltrasi (peresapan air ke dalam tanah)',
+          'Meningkatnya limpasan permukaan (surface run-off)',
+          'Pendangkalan sungai & penyempitan kapasitas drainase',
+          'Hilangnya sabuk hijau mangrove penahan gelombang',
+          'Penurunan muka tanah & peningkatan emisi gas rumah kaca'
+        ]
+      },
+      {
+        id: 2,
+        title: '3. Potensi Bencana',
+        color: 'from-rose-500 to-red-600',
+        badgeColor: 'bg-rose-100 text-rose-800',
+        icon: 'fa-house-flood-water',
+        summary: 'Meningkatnya kerentanan dan frekuensi bencana hidrometeorologi serta pesisir.',
+        points: [
+          'Banjir perkotaan & banjir bandang saat hujan lebat',
+          'Tanah longsor pada lereng gundul dan tebing galian',
+          'Abrasi pantai & banjir rob di kawasan pesisir',
+          'Kekeringan & krisis air bersih saat musim kemarau',
+          'Kabut asap akibat kebakaran hutan dan lahan (karhutla)'
+        ]
+      },
+      {
+        id: 3,
+        title: '4. Dampak Bencana',
+        color: 'from-purple-600 to-indigo-600',
+        badgeColor: 'bg-indigo-100 text-indigo-800',
+        icon: 'fa-heart-crack',
+        summary: 'Kerugian multidimensi yang mengganggu keberlanjutan hidup masyarakat.',
+        points: [
+          'Lingkungan: Kerusakan ekosistem & pencemaran air',
+          'Ekonomi: Aktivitas usaha lumpuh, gagal panen/melaut, kerugian aset',
+          'Sosial & Kesehatan: Pengungsian, trauma, wabah penyakit & ISPA',
+          'Pendidikan & Infrastruktur: Sekolah terganggu, jalan & jembatan rusak'
+        ]
+      },
+      {
+        id: 4,
+        title: '5. Mitigasi & Adaptasi',
+        color: 'from-sky-500 to-blue-600',
+        badgeColor: 'bg-sky-100 text-sky-800',
+        icon: 'fa-shield-halved',
+        summary: 'Strategi terpadu mengurangi risiko bencana dan menyesuaikan diri dengan perubahan iklim.',
+        points: [
+          'Mitigasi Struktural: Kolam retensi, talud lereng, biopori, EWS BMKG',
+          'Mitigasi Nonstruktural: Penataan ruang (RTRW), regulasi AMDAL, edukasi SPAB',
+          'Adaptasi Iklim: Pemanenan air hujan, bangunan ramah pesisir',
+          'Sinergi Pentahelix: Pemerintah, Masyarakat, Sekolah, Dunia Usaha, Media'
+        ]
+      },
+      {
+        id: 5,
+        title: '6. Aksi Nyata Pelajar',
+        color: 'from-emerald-500 to-teal-600',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        icon: 'fa-hand-holding-seedling',
+        summary: 'Langkah konkret peserta didik SMPN 41 Batam menjaga kelestarian lingkungan.',
+        points: [
+          'Tidak membuang sampah ke selokan & mengurangi plastik sekali pakai',
+          'Menanam pohon & berpartisipasi dalam restorasi mangrove pesisir Batam',
+          'Membuat lubang biopori di lingkungan rumah dan sekolah',
+          'Memantau informasi cuaca resmi BMKG & menyiapkan Tas Siaga Bencana'
+        ]
+      }
+    ];
+
+    // Data Flash Cards
+    const FLASHCARDS_DATA = [
+      { term: 'Mitigasi Bencana', category: 'Konsep Dasar', def: 'Serangkaian upaya untuk mengurangi risiko bencana, baik melalui pembangunan fisik maupun penyadaran dan peningkatan kemampuan menghadapi ancaman bencana (UU No. 24 Tahun 2007).' },
+      { term: 'Deforestasi', category: 'Aktivitas Manusia', def: 'Perubahan kondisi penutupan lahan dari berhutan menjadi tidak berhutan secara permanen yang mengurangi daya resap air tanah dan meningkatkan risiko banjir serta longsor.' },
+      { term: 'Infiltrasi & Run-off', category: 'Hidrologi', def: 'Infiltrasi adalah proses meresapnya air hujan ke dalam pori-pori tanah, sedangkan Run-off adalah aliran air hujan di atas permukaan tanah menuju sungai/laut.' },
+      { term: 'Ekosistem Mangrove', category: 'Wilayah Pesisir', def: 'Hutan pasang surut pesisir tropis dengan akar tunjang rapat yang berfungsi meredam gelombang laut, mencegah abrasi, dan menjadi habitat biota laut.' },
+      { term: 'Kerentanan (Vulnerability)', category: 'Analisis Risiko', def: 'Kondisi karakteristik fisik, sosial, ekonomi, dan lingkungan suatu masyarakat yang membuatnya mudah terdampak buruk apabila terjadi bahaya.' },
+      { term: 'Mitigasi Struktural', category: 'Strategi Mitigasi', def: 'Upaya pengurangan risiko bencana melalui pembangunan prasarana fisik dan rekayasa teknologi, seperti waduk retensi, talud lereng, dan alat peringatan dini.' },
+      { term: 'Mitigasi Nonstruktural', category: 'Strategi Mitigasi', def: 'Upaya pengurangan risiko melalui kebijakan tata ruang, peraturan perundang-undangan, pendidikan kebencanaan, dan peningkatan kesadaran masyarakat.' },
+      { term: 'Reklamasi Tambang', category: 'Pemulihan Lahan', def: 'Kegiatan yang dilakukan sepanjang tahapan usaha pertambangan untuk menata, memulihkan, dan memperbaiki kualitas lingkungan dan ekosistem agar dapat berfungsi kembali.' },
+      { term: 'Abrasi Pantai', category: 'Bencana Pesisir', def: 'Proses pengikisan daratan pantai oleh tenaga gelombang laut dan arus laut yang bersifat merusak, terutama diperparah jika sabuk hijau mangrove hilang.' },
+      { term: 'Bencana Hidrometeorologi', category: 'Klasifikasi', def: 'Bencana yang dipengaruhi oleh faktor cuaca dan siklus air, seperti banjir, tanah longsor, kekeringan, angin puting beliung, dan gelombang pasang.' }
+    ];
+
+    // Data Slides Presentasi
+    const SLIDES_DATA = [
+      {
+        title: 'DISASTER EXPLORER: Potensi Bencana Akibat Aktivitas Manusia',
+        tag: 'Slide 1 / 7 • Pengantar',
+        bg: 'from-slate-900 to-sky-900',
+        bullets: [
+          'Mata Pelajaran: Ilmu Pengetahuan Sosial (IPS) Kelas VIII Fase D',
+          'Penyusun: Lalu Ismayadi, S.Pd. (SMPN 41 Batam)',
+          'Fokus: Menganalisis hubungan sebab-akibat antara aktivitas manusia, perubahan bentang alam, dampak bencana, serta upaya mitigasi & adaptasi.'
+        ]
+      },
+      {
+        title: 'Memahami Rumus Risiko Bencana (BNPB / InaRISK)',
+        tag: 'Slide 2 / 7 • Konsep Dasar',
+        bg: 'from-sky-900 to-teal-900',
+        bullets: [
+          'Risiko Bencana = (Bahaya × Kerentanan) ÷ Kapasitas',
+          'Bahaya (Hazard): Fenomena alam (hujan ekstrem) atau ulah manusia.',
+          'Kerentanan (Vulnerability): Kerusakan lingkungan & permukiman di zona rawan memperbesar kerentanan.',
+          'Catatan Ilmiah: Gempa bumi adalah proses alam murni, tetapi banjir, longsor, dan abrasi sangat dipengaruhi oleh kerusakan lingkungan akibat manusia.'
+        ]
+      },
+      {
+        title: 'Aktivitas Manusia di Wilayah Hulu & Perkotaan',
+        tag: 'Slide 3 / 7 • Faktor Penyebab',
+        bg: 'from-emerald-900 to-slate-900',
+        bullets: [
+          'Deforestasi: Hilangnya akar pohon mengurangi infiltrasi dan memicu banjir bandang serta longsor.',
+          'Alih Fungsi Lahan: Betonisasi perkotaan mengubah air hujan menjadi limpasan permukaan (run-off) ekstrem.',
+          'Sampah & Drainase: Sampah plastik menyumbat saluran air sehingga kapasitas drainase menyusut.'
+        ]
+      },
+      {
+        title: 'Aktivitas Manusia di Wilayah Tambang & Pesisir',
+        tag: 'Slide 4 / 7 • Faktor Penyebab',
+        bg: 'from-amber-900 to-slate-900',
+        bullets: [
+          'Pertambangan Tanpa Reklamasi: Membentuk lereng curam tak stabil yang rawan longsor dan mencemari sungai.',
+          'Eksploitasi Air Tanah: Memicu penurunan muka tanah (land subsidence) dan intrusi air laut.',
+          'Kerusakan Mangrove: Hilangnya benteng alami pesisir mempercepat abrasi pantai dan banjir rob.'
+        ]
+      },
+      {
+        title: 'Konteks Lokal: Ketangguhan Lingkungan Kota Batam',
+        tag: 'Slide 5 / 7 • Studi Kontekstual',
+        bg: 'from-teal-900 to-sky-950',
+        bullets: [
+          'Batam mengandalkan waduk tadah hujan (Duriangkang, Muka Kuning, Sei Harapan) untuk air bersih.',
+          'Menjaga hutan lindung daerah tangkapan air wajib dilakukan untuk mencegah krisis air & banjir.',
+          'Pelestarian mangrove di pesisir Nongsa, Rempang, Galang, dan Setokok melindungi pantai dari abrasi.'
+        ]
+      },
+      {
+        title: 'Dampak Multidimensi Bencana',
+        tag: 'Slide 6 / 7 • Analisis Dampak',
+        bg: 'from-rose-950 to-slate-900',
+        bullets: [
+          'Lingkungan: Erosi tanah, pencemaran sumber air, rusaknya habitat.',
+          'Ekonomi & Infrastruktur: Aktivitas industri/nelayan lumpuh, jalan & jembatan rusak.',
+          'Sosial, Kesehatan & Pendidikan: Pengungsian, wabah penyakit pascabanjir/ISPA, kegiatan sekolah terhenti.'
+        ]
+      },
+      {
+        title: 'Mitigasi Struktural, Nonstruktural & Aksi Pelajar',
+        tag: 'Slide 7 / 7 • Solusi & Aksi Nyata',
+        bg: 'from-emerald-950 to-teal-900',
+        bullets: [
+          'Struktural: Kolam retensi, talud lereng, lubang biopori, sumur resapan, dan peringatan dini BMKG.',
+          'Nonstruktural: Penataan ruang (RTRW), penegakan AMDAL, dan Satuan Pendidikan Aman Bencana (SPAB).',
+          'Aksi Pelajar SMPN 41 Batam: Pilah sampah, hemat air, tanam pohon & mangrove, serta siaga bencana!'
+        ]
+      }
+    ];
+
+    // Data 10 Soal Kuis Asesmen Sumatif
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Dalam kajian kebencanaan BNPB, tingkat risiko bencana di suatu wilayah dipengaruhi oleh tiga faktor utama, yaitu...',
+        options: ['Bahaya, Kerentanan, dan Kapasitas', 'Curah hujan, Suhu udara, dan Kelembapan', 'Populasi, Luas wilayah, dan Pendapatan', 'Tektonik, Vulkanik, dan Astronomi'],
+        ans: 0,
+        exp: 'Risiko bencana merupakan hasil interaksi antara Bahaya (Hazard), Kerentanan (Vulnerability), dan Kapasitas (Capacity).'
+      },
+      {
+        q: 'Manakah pernyataan yang paling akurat secara ilmiah terkait hubungan manusia dan bencana?',
+        options: ['Seluruh bencana alam seperti gempa tektonik disebabkan oleh penebangan hutan.', 'Aktivitas manusia yang merusak lingkungan meningkatkan kerentanan dan memperparah risiko bencana hidrometeorologi.', 'Banjir hanya terjadi karena faktor alam dan tidak dipengaruhi oleh sampah.', 'Pembangunan beton di seluruh kota mempercepat peresapan air tanah.'],
+        ans: 1,
+        exp: 'Proses geologis murni seperti gempa bumi berasal dari dinamika bumi, sedangkan kerusakan lingkungan oleh manusia memperbesar risiko banjir, longsor, dan abrasi.'
+      },
+      {
+        q: 'Ketika hutan di daerah hulu ditebang secara liar (deforestasi), proses hidrologi yang terganggu adalah...',
+        options: ['Meningkatnya infiltrasi air ke dalam tanah secara drastis', 'Berkurangnya infiltrasi air tanah dan meningkatnya limpasan permukaan (run-off)', 'Berhentinya proses penguapan air laut', 'Meningkatnya kesuburan lapisan tanah pucuk'],
+        ans: 1,
+        exp: 'Hilangnya akar dan tajuk pohon mengurangi daya serap tanah (infiltrasi) sehingga air hujan mengalir deras di permukaan (run-off).'
+      },
+      {
+        q: 'Kota Batam tidak memiliki sungai besar alami sehingga sangat bergantung pada waduk tadah hujan seperti Waduk Duriangkang. Upaya paling tepat untuk menjaga keberlanjutan waduk tersebut adalah...',
+        options: ['Membangun permukiman padat di pinggir waduk', 'Menjaga kelestarian hutan lindung di daerah tangkapan air (catchment area) waduk', 'Mengalirkan limbah industri langsung ke waduk', 'Menebang pohon di sekitar waduk agar air hujan langsung jatuh'],
+        ans: 1,
+        exp: 'Hutan lindung di daerah tangkapan air menjaga kualitas dan kuantitas air yang masuk ke waduk serta mencegah sedimentasi lumpur.'
+      },
+      {
+        q: 'Pengambilan air tanah secara berlebihan di kota-kota pesisir dapat memicu terjadinya...',
+        options: ['Penurunan permukaan tanah (land subsidence) dan intrusi air laut', 'Peningkatan ketinggian bukit kapur', 'Berkurangnya gelombang pasang air laut', 'Pembentukan hutan mangrove baru secara alami'],
+        ans: 0,
+        exp: 'Kosongnya lapisan akuifer bawah tanah menyebabkan permukaan tanah turun dan air laut menyusup ke lapisan air tawar (intrusi).'
+      },
+      {
+        q: 'Fungsi ekologis utama ekosistem hutan mangrove bagi masyarakat pesisir Kepulauan Riau adalah...',
+        options: ['Sebagai tempat pembuangan akhir sampah perkotaan', 'Meredam energi gelombang laut untuk mencegah abrasi pantai dan menjadi habitat biota laut', 'Mempercepat pengikisan garis pantai saat pasang naik', 'Menggantikan fungsi waduk air tawar'],
+        ans: 1,
+        exp: 'Akar tunjang mangrove memecah energi ombak, menangkap sedimen, dan melindungi permukiman pesisir dari abrasi.'
+      },
+      {
+        q: 'Setelah kegiatan pertambangan selesai dilakukan, perusahaan wajib melakukan penataan kembali lahan bekas galian agar stabil dan aman dari longsor. Kegiatan ini disebut...',
+        options: ['Urbanisasi', 'Reklamasi', 'Deforestasi', 'Abrasi'],
+        ans: 1,
+        exp: 'Reklamasi adalah upaya menata dan memulihkan lahan bekas tambang agar aman, stabil, dan dapat dimanfaatkan kembali.'
+      },
+      {
+        q: 'Kebiasaan membuang sampah plastik ke parit dan selokan menyebabkan banjir perkotaan meskipun hujan tidak terlalu ekstrem karena...',
+        options: ['Sampah plastik menyerap air hujan dalam jumlah besar', 'Sampah menyumbat aliran air dan memperkecil kapasitas daya tampung drainase', 'Plastik mengubah air hujan menjadi lumpur panas', 'Drainase menjadi semakin dalam akibat sampah'],
+        ans: 1,
+        exp: 'Penyumbatan sampah menghambat aliran air menuju muara sehingga saluran meluap ke jalan dan permukiman.'
+      },
+      {
+        q: 'Contoh upaya mitigasi bencana yang bersifat nonstruktural adalah...',
+        options: ['Membangun dinding penahan tanah (talud) di lereng bukit', 'Membuat kolam retensi pengendali banjir di pusat kota', 'Menyusun peraturan tata ruang larangan membangun di sempadan sungai dan melakukan simulasi evakuasi di sekolah', 'Membangun pemecah gelombang (breakwater) dari beton di pantai'],
+        ans: 2,
+        exp: 'Mitigasi nonstruktural berkaitan dengan regulasi/kebijakan tata ruang, edukasi, dan peningkatan kesiapsiagaan masyarakat.'
+      },
+      {
+        q: 'Sebagai pelajar SMP, langkah nyata paling efektif yang dapat kamu lakukan setiap hari untuk mengurangi risiko banjir di lingkungan sekolah dan rumah adalah...',
+        options: ['Membuang sampah ke selokan saat hujan turun agar terbawa arus', 'Memilah sampah, mengurangi plastik sekali pakai, serta merawat tanaman dan lubang biopori', 'Menutup seluruh halaman rumah dengan semen tanpa menyisakan tanah', 'Membakar tumpukan sampah daun kering saat angin kencang'],
+        ans: 1,
+        exp: 'Pengelolaan sampah yang baik dan menjaga area resapan air seperti biopori merupakan aksi mitigasi nyata di tingkat pelajar.'
+      }
+    ];
+
+    // Data Glosarium
+    const GLOSSARY_DATA = [
+      { term: 'Abrasi', desc: 'Pengikisan daerah pantai akibat gelombang dan arus laut yang merusak.' },
+      { term: 'Adaptasi Perubahan Iklim', desc: 'Upaya penyesuaian diri terhadap dampak perubahan iklim agar mampu bertahan dan mengurangi kerugian.' },
+      { term: 'Alih Fungsi Lahan', desc: 'Perubahan penggunaan lahan dari fungsi ekologis/pertanian menjadi lahan terbangun (permukiman/industri).' },
+      { term: 'Bencana', desc: 'Peristiwa yang mengancam dan mengganggu kehidupan masyarakat akibat faktor alam, nonalam, maupun manusia.' },
+      { term: 'Biopori', desc: 'Lubang resapan silindris yang dibuat vertikal ke dalam tanah untuk meningkatkan daya resap air dan mengolah sampah organik.' },
+      { term: 'Daerah Tangkapan Air (DTA)', desc: 'Wilayah daratan yang menampung, menyimpan, dan mengalirkan air hujan menuju waduk, danau, atau sungai.' },
+      { term: 'Deforestasi', desc: 'Hilangnya tutupan hutan secara permanen akibat penebangan atau pembukaan lahan.' },
+      { term: 'Drainase', desc: 'Sistem saluran pembuangan massa air hujan secara alami maupun buatan dari suatu kawasan.' },
+      { term: 'Infiltrasi', desc: 'Proses peresapan air dari permukaan tanah masuk ke lapisan tanah di bawahnya.' },
+      { term: 'Intrusi Air Laut', desc: 'Masuknya atau menyusupnya air laut ke dalam pori-pori batuan/akuifer air tawar di daratan pesisir.' },
+      { term: 'Kapasitas', desc: 'Kemampuan sumber daya masyarakat dan lembaga untuk mengurangi risiko dan pulih dari bencana.' },
+      { term: 'Kerentanan', desc: 'Kondisi fisik, sosial, ekonomi, atau lingkungan yang meningkatkan kepekaan terhadap dampak bahaya.' },
+      { term: 'Limpasan Permukaan (Run-off)', desc: 'Aliran air hujan yang mengalir di atas permukaan tanah karena tidak terserap oleh tanah.' },
+      { term: 'Mangrove', desc: 'Ekosistem tumbuhan bakau di wilayah pasang surut pesisir yang berfungsi menahan ombak dan abrasi.' },
+      { term: 'Mitigasi Bencana', desc: 'Serangkaian upaya mengurangi risiko bencana melalui pembangunan fisik maupun penyadaran masyarakat.' },
+      { term: 'Reklamasi Tambang', desc: 'Upaya menata dan memulihkan lahan bekas pertambangan agar stabil dan berfungsi kembali.' },
+      { term: 'Ruang Terbuka Hijau (RTH)', desc: 'Area memanjang atau mengelompok yang penggunaannya lebih bersifat terbuka sebagai tempat tumbuh tanaman.' },
+      { term: 'Sistem Peringatan Dini (EWS)', desc: 'Serangkaian sistem untuk memberitahukan akan timbulnya kejadian alam atau tanda bahaya kepada masyarakat.' }
+    ];
+
+    // =========================================================================
+    // 2. NAVIGATION, SPLASH, & PROGRESS SYSTEM
+    // =========================================================================
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-message');
+      const iconEl = document.getElementById('toast-icon');
+      msgEl.textContent = msg;
+
+      if (type === 'warning') {
+        iconEl.className = 'w-8 h-8 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0';
+        iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+      } else if (type === 'info') {
+        iconEl.className = 'w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0';
+        iconEl.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+      } else {
+        iconEl.className = 'w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0';
+        iconEl.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+      }
+
+      box.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    function addXP(points, reason) {
+      appState.xp += points;
+      updateProgressUI();
+      if (reason) {
+        showToast(`+${points} XP! ${reason}`, 'success');
+      }
+    }
+
+    function updateProgressUI() {
+      const progressPct = Math.min(100, Math.round((appState.completedBab.length / 4) * 70 + (appState.quizScore !== null ? 30 : 0)));
+      document.getElementById('sidebar-progress-text').textContent = `${progressPct}%`;
+      document.getElementById('sidebar-progress-bar').style.width = `${progressPct}%`;
+      document.getElementById('sidebar-xp').textContent = appState.xp;
+      document.getElementById('mobile-xp-badge').textContent = `${appState.xp} XP`;
+
+      let rank = 'Penjelajah Pemula';
+      if (appState.xp >= 300) rank = 'Duta Mitigasi Bumi';
+      else if (appState.xp >= 150) rank = 'Penjaga Ekosistem';
+      else if (appState.xp >= 50) rank = 'Pengamat Lingkungan';
+      document.getElementById('sidebar-rank').textContent = rank;
+    }
+
+    function enterApp(targetMenu = 'beranda') {
+      const splash = document.getElementById('splash-screen');
+      const shell = document.getElementById('app-shell');
+      splash.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        splash.classList.add('hidden');
+        shell.classList.remove('hidden');
+        navigateTo(targetMenu);
+      }, 450);
+    }
+
+    function showSplash() {
+      const splash = document.getElementById('splash-screen');
+      const shell = document.getElementById('app-shell');
+      shell.classList.add('hidden');
+      splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isClosed = sidebar.classList.contains('-translate-x-full');
+      if (isClosed) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = MENU_ITEMS.map(item => {
+        const active = appState.currentMenu === item.id;
+        return `
+          <button onclick="navigateTo('${item.id}')"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium transition-all cursor-pointer text-left ${
+              active
+                ? 'bg-gradient-to-r from-sky-600 to-emerald-600 text-white font-semibold shadow-md shadow-sky-950/40'
+                : 'text-slate-300 hover:bg-slate-800/90 hover:text-white'
+            }">
+            <span class="flex items-center gap-2.5 truncate">
+              <i class="fa-solid ${item.icon} w-4 text-center ${active ? 'text-white' : 'text-sky-400'}"></i>
+              <span class="truncate text-[13px]">${item.label}</span>
+            </span>
+            ${item.badge ? `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${active ? 'bg-white/20 text-white' : 'bg-slate-800 text-emerald-400 border border-slate-700'}">${item.badge}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function navigateTo(menuId) {
+      // Stop any running game intervals when switching views
+      if (menuId !== 'game' && window.tugGameInterval) {
+        clearInterval(window.tugGameInterval);
+        window.tugGameInterval = null;
+      }
+
+      appState.currentMenu = menuId;
+      renderSidebar();
+
+      const found = MENU_ITEMS.find(m => m.id === menuId);
+      document.getElementById('current-section-title').textContent = found ? found.label : 'Beranda';
+
+      // Close mobile sidebar if open
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        toggleSidebar();
+      }
+
+      const container = document.getElementById('view-container');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      switch (menuId) {
+        case 'beranda': container.innerHTML = renderBeranda(); break;
+        case 'tujuan': container.innerHTML = renderTujuan(); break;
+        case 'apersepsi': container.innerHTML = renderApersepsi(); break;
+        case 'petakonsep': container.innerHTML = renderPetaKonsep(); break;
+        case 'materi': container.innerHTML = renderMateri(); break;
+        case 'video': container.innerHTML = renderVideo(); break;
+        case 'simulasi':
+          container.innerHTML = renderSimulasi();
+          initSimCanvas();
+          break;
+        case 'game':
+          container.innerHTML = renderGame();
+          initTugGameUI();
+          break;
+        case 'flashcard': container.innerHTML = renderFlashCard(); break;
+        case 'presentasi': container.innerHTML = renderPresentasi(); break;
+        case 'lkpd': container.innerHTML = renderLKPD(); break;
+        case 'kuis': container.innerHTML = renderKuis(); break;
+        case 'refleksi': container.innerHTML = renderRefleksi(); break;
+        case 'glosarium': container.innerHTML = renderGlosarium(); break;
+        case 'referensi': container.innerHTML = renderReferensi(); break;
+        case 'profil': container.innerHTML = renderProfil(); break;
+        default: container.innerHTML = renderBeranda();
+      }
+    }
+
+    // =========================================================================
+    // 3. SECTION RENDERERS (ALL 16 MENUS)
+    // =========================================================================
+
+    // 1. BERANDA
+    function renderBeranda() {
+      return `
+        <div class="space-y-6">
+          <!-- Hero Dashboard Banner -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-700 via-teal-700 to-emerald-700 text-white p-6 sm:p-10 shadow-xl">
+            <div class="relative z-10 max-w-3xl space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide">
+                <i class="fa-solid fa-compass text-orange-300"></i> Dashboard Pembelajaran Interaktif IPS
+              </div>
+              <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                Selamat Datang di <span class="text-emerald-300">DISASTER EXPLORER</span>!
+              </h1>
+              <p class="text-sm sm:text-base text-sky-100 leading-relaxed">
+                Mari eksplorasi bagaimana aktivitas manusia memengaruhi kelestarian hutan, lereng, perkotaan, dan pesisir, serta bagaimana kita dapat melakukan mitigasi dan adaptasi bencana di lingkungan sekitar.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button onclick="navigateTo('materi')" class="px-5 py-3 rounded-xl bg-white text-sky-900 hover:bg-sky-50 font-bold text-sm shadow-md transition-all cursor-pointer flex items-center gap-2">
+                  <i class="fa-solid fa-book-open text-emerald-600"></i> Mulai Belajar Materi
+                </button>
+                <button onclick="navigateTo('simulasi')" class="px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold text-sm shadow-md transition-all cursor-pointer flex items-center gap-2">
+                  <i class="fa-solid fa-flask-vial"></i> Eksperimen Simulasi
+                </button>
+                <button onclick="navigateTo('game')" class="px-5 py-3 rounded-xl bg-slate-900/50 hover:bg-slate-900/70 border border-white/25 text-white font-bold text-sm transition-all cursor-pointer flex items-center gap-2">
+                  <i class="fa-solid fa-gamepad text-emerald-300"></i> Main Game Edukasi
+                </button>
+              </div>
+            </div>
+            <i class="fa-solid fa-earth-asia absolute -right-10 -bottom-12 text-[220px] text-white/10 pointer-events-none"></i>
+          </div>
+
+          <!-- Status Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-book-open-reader"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500 font-medium">Materi Selesai</p>
+                <p class="text-xl font-extrabold text-slate-800">${appState.completedBab.length} / 4 Bab</p>
+              </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-flask"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500 font-medium">Laboratorium Virtual</p>
+                <p class="text-xl font-extrabold text-slate-800">5 Simulasi</p>
+              </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500 font-medium">Poin Pengalaman</p>
+                <p class="text-xl font-extrabold text-slate-800">${appState.xp} XP</p>
+              </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500 font-medium">Nilai Kuis Sumatif</p>
+                <p class="text-xl font-extrabold text-slate-800">${appState.quizScore !== null ? appState.quizScore + ' / 100' : 'Belum Dikerjakan'}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Grid -->
+          <div>
+            <h2 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-grid-2 text-sky-600"></i> Jelajahi Fitur Pembelajaran
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${[
+                { id: 'tujuan', title: 'Identitas & Tujuan', desc: 'Capaian Pembelajaran IPS Fase D (BSKAP 046/H/KR/2025) dan 6 Indikator Tujuan.', icon: 'fa-bullseye', color: 'sky' },
+                { id: 'apersepsi', title: 'Apersepsi & Motivasi', desc: 'Pemantik rasa ingin tahu dan studi kasus fenomenal di Indonesia & Kota Batam.', icon: 'fa-lightbulb', color: 'orange' },
+                { id: 'petakonsep', title: 'Peta Konsep Interaktif', desc: 'Mind map bercabang dari aktivitas manusia hingga aksi nyata mitigasi.', icon: 'fa-diagram-project', color: 'emerald' },
+                { id: 'simulasi', title: '5 Simulasi Bencana', desc: 'Ubah variabel hutan, lereng, mangrove, sampah, dan beton secara langsung.', icon: 'fa-sliders', color: 'teal' },
+                { id: 'game', title: 'Game Tarik Tambang', desc: 'Pertarungan seru Tim Pelestari Lingkungan vs Tim Perusak Lingkungan!', icon: 'fa-trophy', color: 'amber' },
+                { id: 'lkpd', title: 'LKPD Digital & Kuis', desc: 'Lembar kerja peserta didik berbasis lingkungan sekitar dan asesmen otomatis.', icon: 'fa-file-pen', color: 'indigo' },
+              ].map(card => `
+                <div onclick="navigateTo('${card.id}')" class="group bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-sky-400 shadow-xs hover:shadow-lg transition-all cursor-pointer">
+                  <div class="w-11 h-11 rounded-xl bg-${card.color}-100 text-${card.color}-600 flex items-center justify-center text-lg mb-3 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid ${card.icon}"></i>
+                  </div>
+                  <h3 class="font-bold text-slate-800 group-hover:text-sky-700 transition-colors">${card.title}</h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${card.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. IDENTITAS DAN TUJUAN PEMBELAJARAN
+    function renderTujuan() {
+      const indikator = [
+        'Mengidentifikasi berbagai aktivitas manusia yang dapat meningkatkan potensi bencana.',
+        'Menjelaskan hubungan aktivitas manusia dengan terjadinya atau meningkatnya risiko banjir, longsor, kekeringan, kebakaran hutan dan lahan, serta bencana pesisir.',
+        'Menganalisis hubungan sebab-akibat antara kerusakan lingkungan dan potensi bencana.',
+        'Mengidentifikasi dampak bencana terhadap kehidupan sosial, ekonomi, dan lingkungan.',
+        'Menjelaskan upaya pencegahan, adaptasi, dan mitigasi bencana.',
+        'Menyusun solusi sederhana untuk mengurangi risiko bencana di lingkungan sekitar.'
+      ];
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Perangkat Kurikulum Merdeka</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Identitas & Tujuan Pembelajaran</h1>
+              </div>
+              <span class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                Keputusan Kepala BSKAP No. 046/H/KR/2025
+              </span>
+            </div>
+
+            <!-- Identitas Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-xs text-slate-500">Mata Pelajaran / Fase</p>
+                <p class="font-bold text-slate-800 text-sm mt-0.5">Ilmu Pengetahuan Sosial (IPS) • Fase D</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-xs text-slate-500">Satuan Pendidikan / Kelas</p>
+                <p class="font-bold text-slate-800 text-sm mt-0.5">SMPN 41 Batam • Kelas VIII SMP</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-xs text-slate-500">Elemen Pembelajaran</p>
+                <p class="font-bold text-slate-800 text-sm mt-0.5">Pemahaman Konsep & Keterampilan Proses</p>
+              </div>
+            </div>
+
+            <!-- Capaian Pembelajaran -->
+            <div class="p-5 rounded-2xl bg-gradient-to-r from-sky-50 to-emerald-50 border border-sky-200 mb-6">
+              <h3 class="font-bold text-sky-950 text-base mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-scroll text-sky-600"></i> Fokus Capaian Pembelajaran (CP) IPS Fase D
+              </h3>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                “Murid menjelaskan faktor aktivitas manusia terhadap perubahan iklim dan potensi bencana alam, memprediksi dampak perubahan iklim terhadap kehidupan ekonomi, sosial, budaya masyarakat, serta merefleksikan pola adaptasi terhadap perubahan iklim dan upaya mitigasi bencana dalam konteks lokal, regional, dan global.”
+              </p>
+            </div>
+
+            <!-- Tujuan Pembelajaran Utama -->
+            <div class="p-5 rounded-2xl bg-orange-50 border border-orange-200 mb-6">
+              <h3 class="font-bold text-orange-950 text-base mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-bullseye text-orange-600"></i> Tujuan Pembelajaran Utama
+              </h3>
+              <p class="text-sm text-slate-800 leading-relaxed font-medium">
+                Setelah mengikuti kegiatan pembelajaran menggunakan MPI <strong>DISASTER EXPLORER</strong>, peserta didik mampu menjelaskan potensi bencana alam yang disebabkan atau diperparah oleh faktor aktivitas manusia melalui identifikasi penyebab, proses terjadinya, dampak, serta upaya pencegahan dan mitigasi berdasarkan fenomena lingkungan di sekitarnya.
+              </p>
+            </div>
+
+            <!-- 6 Indikator Ketercapaian -->
+            <h3 class="font-bold text-slate-800 text-base mb-3">Indikator Ketercapaian Tujuan Pembelajaran (IKTP):</h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${indikator.map((item, idx) => `
+                <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 transition-colors">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                  <p class="text-sm text-slate-700 leading-snug">${item}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Catatan Ilmiah -->
+            <div class="mt-6 p-4 rounded-2xl bg-slate-900 text-slate-200 text-xs sm:text-sm flex items-start gap-3">
+              <i class="fa-solid fa-microscope text-emerald-400 text-lg mt-0.5"></i>
+              <div>
+                <strong class="text-emerald-300">Catatan Ilmiah Penting:</strong> Pembelajaran ini membedakan secara tegas antara bencana yang dipicu oleh dinamika geologis alam murni (seperti gempa bumi tektonik dan letusan gunung berapi) dengan risiko bencana hidrometeorologi dan pesisir (banjir, longsor, kekeringan, karhutla, dan abrasi) yang meningkat tajam akibat aktivitas manusia yang merusak lingkungan.
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. APERSEPSI DAN MOTIVASI
+    function renderApersepsi() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Pemantik Rasa Ingin Tahu</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-4">Apersepsi & Motivasi Belajar</h1>
+
+            <div class="grid lg:grid-cols-2 gap-6 items-center">
+              <div class="space-y-4">
+                <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+                  <h3 class="font-bold text-amber-900 text-base mb-2"><i class="fa-solid fa-magnifying-glass-location mr-1.5"></i> Amati Fenomena di Sekitar Kita!</h3>
+                  <p class="text-sm text-slate-700 leading-relaxed">
+                    Pernahkah kamu melihat jalan raya di perkotaan tergenang air cukup tinggi padahal hujan baru turun selama satu jam? Atau pernahkah kamu memperhatikan tebing bukit yang dikupas tanpa tanaman penutup menjadi longsor saat hujan deras mengguyur?
+                  </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200">
+                  <h3 class="font-bold text-sky-900 text-base mb-2"><i class="fa-solid fa-comments mr-1.5"></i> Pertanyaan Reflektif Awal</h3>
+                  <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+                    <li>Apakah hujan deras semata yang menyebabkan banjir perkotaan, atau ada andil perilaku manusia?</li>
+                    <li>Mengapa kawasan pesisir yang memiliki hutan mangrove lebat lebih tahan terhadap terjangan ombak dibandingkan pantai yang gundul?</li>
+                    <li>Sebagai pelajar SMP di Kota Batam, peran apa yang bisa kamu lakukan hari ini untuk melindungi lingkungan?</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Interactive Case Comparison -->
+              <div class="bg-slate-900 text-white rounded-3xl p-6 space-y-4">
+                <h3 class="font-bold text-emerald-400 text-base flex items-center gap-2">
+                  <i class="fa-solid fa-scale-unbalanced"></i> Dua Wajah Bentang Alam
+                </h3>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-4 rounded-2xl bg-emerald-950/80 border border-emerald-500/40">
+                    <div class="text-emerald-400 text-2xl mb-2"><i class="fa-solid fa-trees"></i><i class="fa-solid fa-tree"></i></div>
+                    <h4 class="font-bold text-sm text-white">Lingkungan Terjaga</h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">Hutan rimbun, drainase bersih dari sampah, dan sabuk hijau mangrove pesisir utuh. Air hujan meresap ke tanah dan ekosistem seimbang.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-rose-950/80 border border-rose-500/40">
+                    <div class="text-rose-400 text-2xl mb-2"><i class="fa-solid fa-house-flood-water"></i></div>
+                    <h4 class="font-bold text-sm text-white">Lingkungan Terdegradasi</h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">Bukit gundul, betonisasi tanpa RTH, selokan tersumbat plastik, dan mangrove ditebang. Risiko banjir, longsor, dan abrasi meningkat tajam!</p>
+                  </div>
+                </div>
+                <div class="pt-2">
+                  <button onclick="navigateTo('petakonsep')" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-slate-950 font-bold text-sm hover:opacity-95 transition-opacity cursor-pointer">
+                    Lanjut ke Peta Konsep Interaktif <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. PETA KONSEP INTERAKTIF
+    function renderPetaKonsep() {
+      const selected = MINDMAP_NODES[appState.selectedNode];
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
+            <div class="text-center max-w-2xl mx-auto mb-6">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Mind Map Interaktif</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">POTENSI BENCANA AKIBAT AKTIVITAS MANUSIA</h1>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2">Klik salah satu dari 6 cabang utama di bawah ini untuk mengeksplorasi hubungan sebab-akibat dan solusinya.</p>
+            </div>
+
+            <!-- Central Hub -->
+            <div class="flex justify-center mb-6">
+              <div class="px-6 py-4 rounded-2xl bg-slate-900 text-white font-display font-extrabold text-sm sm:text-base text-center shadow-lg border-2 border-emerald-400">
+                <i class="fa-solid fa-earth-asia text-emerald-400 mr-2"></i>
+                INTERAKSI MANUSIA, LINGKUNGAN & RISIKO BENCANA
+              </div>
+            </div>
+
+            <!-- 6 Interactive Branch Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+              ${MINDMAP_NODES.map((node, idx) => {
+                const isSelected = appState.selectedNode === idx;
+                return `
+                  <button onclick="selectMindmapNode(${idx})"
+                    class="p-4 rounded-2xl text-left transition-all cursor-pointer border-2 ${
+                      isSelected
+                        ? 'border-slate-900 bg-slate-50 shadow-lg scale-[1.02]'
+                        : 'border-slate-200 bg-white hover:border-sky-400'
+                    }">
+                    <div class="flex items-center justify-between mb-2">
+                      <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${node.color} text-white flex items-center justify-center text-lg shadow-xs">
+                        <i class="fa-solid ${node.icon}"></i>
+                      </div>
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-full ${node.badgeColor}">Cabang ${idx + 1}</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base">${node.title}</h3>
+                    <p class="text-xs text-slate-500 mt-1 line-clamp-2">${node.summary}</p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Detail Drawer for Selected Node -->
+            <div class="p-6 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-xl">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-4 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${selected.color} text-white flex items-center justify-center text-xl">
+                    <i class="fa-solid ${selected.icon}"></i>
+                  </div>
+                  <div>
+                    <span class="text-xs text-emerald-400 font-bold uppercase">Detail Cabang Peta Konsep</span>
+                    <h2 class="text-xl font-extrabold text-white">${selected.title}</h2>
+                  </div>
+                </div>
+                <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full text-slate-200">${selected.summary}</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                ${selected.points.map(pt => `
+                  <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10">
+                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                    <span class="text-sm text-slate-200">${pt}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMindmapNode(idx) {
+      appState.selectedNode = idx;
+      document.getElementById('view-container').innerHTML = renderPetaKonsep();
+    }
+
+    // 5. MATERI PEMBELAJARAN (4 BAB LENGKAP)
+    function renderMateri() {
+      const babNum = appState.activeBab;
+      const data = MATERI_DATA[babNum];
+      const isCompleted = appState.completedBab.includes(babNum);
+
+      let bodyContent = '';
+      if (babNum === 2) {
+        const sub = data.subMateri[appState.activeSubBab2];
+        bodyContent = `
+          <!-- Sub-chapter selector A - G -->
+          <div class="mb-5">
+            <p class="text-xs font-bold text-slate-500 uppercase mb-2">Pilih Topik Aktivitas Manusia (A – G):</p>
+            <div class="flex flex-wrap gap-2">
+              ${data.subMateri.map((s, i) => `
+                <button onclick="selectSubBab2(${i})"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    appState.activeSubBab2 === i
+                      ? 'bg-sky-600 text-white shadow-md'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                  }">
+                  <i class="fa-solid ${s.icon}"></i> ${s.kode}. ${s.judul.split('. ')[1]}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-lg">
+                <i class="fa-solid ${sub.icon}"></i>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${sub.judul}</h3>
+            </div>
+            <div class="text-sm text-slate-700 leading-relaxed">
+              ${sub.isi}
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950">
+              <strong><i class="fa-solid fa-location-dot text-emerald-600 mr-1.5"></i> Konteks Batam & Kepulauan Riau:</strong> ${sub.konteksBatam}
+            </div>
+          </div>
+        `;
+      } else {
+        bodyContent = `
+          <div class="text-sm text-slate-700 leading-relaxed">
+            ${data.penjelasan}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-6">
+          <!-- Bab Navigation Tabs -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${[1, 2, 3, 4].map(num => {
+              const done = appState.completedBab.includes(num);
+              const active = babNum === num;
+              return `
+                <button onclick="selectBab(${num})"
+                  class="p-4 rounded-2xl text-left border-2 transition-all cursor-pointer ${
+                    active
+                      ? 'bg-slate-900 text-white border-slate-900 shadow-lg'
+                      : 'bg-white text-slate-800 border-slate-200 hover:border-sky-400'
+                  }">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-extrabold ${active ? 'text-emerald-400' : 'text-sky-600'}">BAB ${num}</span>
+                    ${done ? '<i class="fa-solid fa-circle-check text-emerald-400"></i>' : '<i class="fa-regular fa-circle text-slate-400"></i>'}
+                  </div>
+                  <p class="text-xs font-bold line-clamp-1">${MATERI_DATA[num].title}</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Main Chapter Card -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+            <div class="border-b border-slate-100 pb-5 flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">${data.bab}</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">${data.title}</h1>
+                <p class="text-sm text-slate-500 mt-1">${data.subtitle}</p>
+              </div>
+              ${isCompleted ? `<span class="px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-check-double"></i> Telah Dipelajari</span>` : ''}
+            </div>
+
+            <!-- 1. Pertanyaan Pemantik -->
+            <div class="p-4 rounded-2xl bg-orange-50 border border-orange-200 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-question"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-orange-950 text-sm">Pertanyaan Pemantik</h4>
+                <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">${data.pemantik}</p>
+              </div>
+            </div>
+
+            <!-- 2. Penjelasan Lengkap & Ilustrasi -->
+            ${bodyContent}
+
+            <!-- 3. Fenomena Nyata & Konteks Batam -->
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                <h4 class="font-bold text-sky-950 text-sm mb-1.5"><i class="fa-solid fa-newspaper text-sky-600 mr-1.5"></i> Fenomena Nyata Nasional</h4>
+                <p class="text-xs text-slate-700 leading-relaxed">${data.fenomenaNasional}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
+                <h4 class="font-bold text-teal-950 text-sm mb-1.5"><i class="fa-solid fa-map-pin text-teal-600 mr-1.5"></i> Studi Kontekstual Batam & Kepri</h4>
+                <p class="text-xs text-slate-700 leading-relaxed">${data.konteksBatam}</p>
+              </div>
+            </div>
+
+            <!-- 4. Rangkuman -->
+            <div class="p-5 rounded-2xl bg-slate-900 text-white">
+              <h4 class="font-bold text-emerald-400 text-sm mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-bookmark"></i> Rangkuman ${data.bab}
+              </h4>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-200">
+                ${data.rangkuman.map(r => `<li>${r}</li>`).join('')}
+              </ul>
+            </div>
+
+            <!-- 5. Latihan Pemahaman Cepat -->
+            <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+              <h4 class="font-bold text-indigo-950 text-sm mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-brain text-indigo-600"></i> Cek Pemahaman Cepat
+              </h4>
+              <p class="text-sm font-medium text-slate-800 mb-3">${data.quizMini.q}</p>
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                ${data.quizMini.options.map((opt, oIdx) => `
+                  <button onclick="checkMiniQuiz(${babNum}, ${oIdx})"
+                    class="p-3 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-200 text-left text-xs font-medium text-slate-700 transition-colors cursor-pointer">
+                    <span class="font-bold text-indigo-700 mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 6. Tombol SELESAI BELAJAR -->
+            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex gap-2">
+                ${babNum > 1 ? `<button onclick="selectBab(${babNum - 1})" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer"><i class="fa-solid fa-arrow-left mr-1"></i> Bab Sebelumnya</button>` : ''}
+                ${babNum < 4 ? `<button onclick="selectBab(${babNum + 1})" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Bab Berikutnya <i class="fa-solid fa-arrow-right ml-1"></i></button>` : ''}
+              </div>
+              <button onclick="markBabComplete(${babNum})"
+                class="px-6 py-3 rounded-2xl font-extrabold text-sm transition-all cursor-pointer flex items-center gap-2 ${
+                  isCompleted
+                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                    : 'bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg shadow-emerald-600/20'
+                }">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>${isCompleted ? 'MATERI SUDAH SELESAI DIPELAJARI' : 'SELESAI BELAJAR (+35 XP)'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectBab(num) {
+      appState.activeBab = num;
+      document.getElementById('view-container').innerHTML = renderMateri();
+    }
+
+    function selectSubBab2(idx) {
+      appState.activeSubBab2 = idx;
+      document.getElementById('view-container').innerHTML = renderMateri();
+    }
+
+    function checkMiniQuiz(babNum, selectedIdx) {
+      const correct = MATERI_DATA[babNum].quizMini.answer === selectedIdx;
+      if (correct) {
+        addXP(10, 'Jawaban cek pemahaman tepat!');
+      } else {
+        showToast('Kurang tepat, coba baca kembali materi di atas dan pilih jawaban yang paling sesuai.', 'warning');
+      }
+    }
+
+    function markBabComplete(babNum) {
+      if (!appState.completedBab.includes(babNum)) {
+        appState.completedBab.push(babNum);
+        addXP(35, `Bab ${babNum} selesai dipelajari!`);
+        document.getElementById('view-container').innerHTML = renderMateri();
+      } else {
+        showToast(`Bab ${babNum} sudah ditandai selesai dipelajari.`, 'info');
+      }
+    }
+
+    // 6. VIDEO PEMBELAJARAN (ANIMASI EDUKASI INTERAKTIF BUILT-IN + PANDUAN SUMBER RESMI)
+    function renderVideo() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Audiovisual & Animasi Konsep</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Video Pembelajaran Interaktif</h1>
+              <p class="text-sm text-slate-600 mt-1">Simak animasi visual perjalanan air hujan pada hutan alami vs kawasan gundul/beton serta referensi kanal edukasi resmi BNPB & BMKG.</p>
+            </div>
+
+            <!-- Built-in Interactive SVG Storyboard Animation Player -->
+            <div class="rounded-3xl overflow-hidden bg-slate-950 border border-slate-800 shadow-xl">
+              <div class="p-4 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                  <span class="text-xs font-bold text-slate-300 ml-2">Animasi Edukasi: Siklus Air, Deforestasi & Banjir Perkotaan</span>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="setAnimScene(1)" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">Adegan 1: Hutan Alami</button>
+                  <button onclick="setAnimScene(2)" class="px-3 py-1 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold cursor-pointer">Adegan 2: Hutan Gundul & Beton</button>
+                  <button onclick="setAnimScene(3)" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">Adegan 3: Solusi Mitigasi</button>
+                </div>
+              </div>
+
+              <div id="anim-video-stage" class="p-6 sm:p-10 text-white min-h-[290px] flex flex-col justify-between bg-gradient-to-b from-sky-900 to-emerald-950">
+                <div class="grid md:grid-cols-12 gap-6 items-center">
+                  <div class="md:col-span-5 flex justify-center">
+                    <div class="w-40 h-40 rounded-3xl bg-emerald-500/20 border-2 border-emerald-400 flex flex-col items-center justify-center text-center p-4">
+                      <i class="fa-solid fa-tree text-5xl text-emerald-400 mb-2"></i>
+                      <span class="text-xs font-bold text-emerald-200">Infiltrasi Tinggi (75%)</span>
+                    </div>
+                  </div>
+                  <div class="md:col-span-7 space-y-3">
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">ADEGAN 1 • KONDISI EKOSISTEM SEHAT</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold">Tajuk Pohon & Akar Menahan Air Hujan</h3>
+                    <p class="text-sm text-slate-200 leading-relaxed">
+                      Saat hujan turun di kawasan berhutan lebat, daun dan ranting memperlambat jatuhnya tetesan air. Akar pohon membuka pori tanah sehingga sebagian besar air meresap (infiltrasi) menjadi cadangan air tanah bersih. Aliran menuju sungai tetap terkendali dan aman dari banjir.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Official Reference Channels -->
+            <div class="grid sm:grid-cols-3 gap-4">
+              <a href="https://www.youtube.com/@BNPBIndonesia" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-300 transition-all group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-700 text-xs font-bold">Kanal Resmi BNPB</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-orange-600"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm">Edukasi Siaga Bencana BNPB</h4>
+                <p class="text-xs text-slate-600 mt-1">Animasi kesiapsiagaan banjir, tanah longsor, karhutla, dan keluarga tangguh bencana.</p>
+              </a>
+              <a href="https://www.youtube.com/@InfoBMKG" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 transition-all group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 text-xs font-bold">Kanal Resmi BMKG</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-sky-600"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm">Cuaca Ekstrem & Perubahan Iklim</h4>
+                <p class="text-xs text-slate-600 mt-1">Penjelasan ilmiah fenomena cuaca ekstrem, gelombang pasang, dan peringatan dini.</p>
+              </a>
+              <a href="https://www.youtube.com/@KementerianLHK" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition-all group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold">Kanal Resmi KLHK</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-emerald-600"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm">Restorasi Mangrove & Hutan</h4>
+                <p class="text-xs text-slate-600 mt-1">Dokumentasi rehabilitasi daerah aliran sungai (DAS) dan pelestarian mangrove pesisir.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setAnimScene(scene) {
+      const stage = document.getElementById('anim-video-stage');
+      if (!stage) return;
+      if (scene === 1) {
+        stage.className = 'p-6 sm:p-10 text-white min-h-[290px] flex flex-col justify-between bg-gradient-to-b from-sky-900 to-emerald-950';
+        stage.innerHTML = `
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5 flex justify-center">
+              <div class="w-40 h-40 rounded-3xl bg-emerald-500/20 border-2 border-emerald-400 flex flex-col items-center justify-center text-center p-4">
+                <i class="fa-solid fa-tree text-5xl text-emerald-400 mb-2"></i>
+                <span class="text-xs font-bold text-emerald-200">Infiltrasi Tinggi (75%)</span>
+              </div>
+            </div>
+            <div class="md:col-span-7 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">ADEGAN 1 • KONDISI EKOSISTEM SEHAT</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold">Tajuk Pohon & Akar Menahan Air Hujan</h3>
+              <p class="text-sm text-slate-200 leading-relaxed">Saat hujan turun di kawasan berhutan lebat, daun dan ranting memperlambat jatuhnya tetesan air. Akar pohon membuka pori tanah sehingga sebagian besar air meresap (infiltrasi) menjadi cadangan air tanah bersih. Aliran menuju sungai tetap terkendali dan aman dari banjir.</p>
+            </div>
+          </div>`;
+      } else if (scene === 2) {
+        stage.className = 'p-6 sm:p-10 text-white min-h-[290px] flex flex-col justify-between bg-gradient-to-b from-slate-900 to-rose-950';
+        stage.innerHTML = `
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5 flex justify-center">
+              <div class="w-40 h-40 rounded-3xl bg-rose-500/20 border-2 border-rose-400 flex flex-col items-center justify-center text-center p-4">
+                <i class="fa-solid fa-house-flood-water text-5xl text-rose-400 mb-2"></i>
+                <span class="text-xs font-bold text-rose-200">Limpasan Ekstrem (85%)</span>
+              </div>
+            </div>
+            <div class="md:col-span-7 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">ADEGAN 2 • KERUSAKAN LINGKUNGAN</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold">Hutan Gundul, Betonisasi & Sampah Drainase</h3>
+              <p class="text-sm text-slate-200 leading-relaxed">Ketika bukit digunduli dan lahan tertutup beton tanpa ruang terbuka hijau, air hujan tidak dapat meresap. Seluruh volume air meluncur deras membawa lumpur ke saluran drainase yang tersumbat sampah, sehingga meluap menjadi genangan banjir dan longsor lereng.</p>
+            </div>
+          </div>`;
+      } else {
+        stage.className = 'p-6 sm:p-10 text-white min-h-[290px] flex flex-col justify-between bg-gradient-to-b from-sky-950 to-teal-900';
+        stage.innerHTML = `
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5 flex justify-center">
+              <div class="w-40 h-40 rounded-3xl bg-sky-500/20 border-2 border-sky-400 flex flex-col items-center justify-center text-center p-4">
+                <i class="fa-solid fa-shield-heart text-5xl text-sky-300 mb-2"></i>
+                <span class="text-xs font-bold text-sky-200">Ketangguhan Tinggi</span>
+              </div>
+            </div>
+            <div class="md:col-span-7 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">ADEGAN 3 • MITIGASI & ADAPTASI</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold">Reboisasi, Biopori, Bebas Sampah & Mangrove</h3>
+              <p class="text-sm text-slate-200 leading-relaxed">Dengan menanam kembali hutan daerah tangkapan air, membuat lubang biopori, menjaga selokan bebas sampah, dan merestorasi sabuk hijau mangrove pesisir, daya dukung lingkungan pulih kembali dan risiko bencana berkurang drastis!</p>
+            </div>
+          </div>`;
+      }
+    }
+
+    // 7. SIMULASI INTERAKTIF (5 LABORATORIUM DIGITAL)
+    const SIM_CONFIGS = {
+      1: {
+        title: 'Simulasi 1: Hutan dan Banjir',
+        subtitle: 'Amati bagaimana persentase tutupan hutan dan luas resapan memengaruhi limpasan permukaan (run-off) serta potensi genangan.',
+        vars: [
+          { id: 'v1', label: 'Persentase Tutupan Hutan', min: 0, max: 100, val: 75, unit: '%' },
+          { id: 'v2', label: 'Intensitas Curah Hujan', min: 10, max: 100, val: 50, unit: 'mm/jam' },
+          { id: 'v3', label: 'Luas Daerah Resapan', min: 10, max: 100, val: 70, unit: '%' },
+          { id: 'v4', label: 'Kepadatan Humus/Porositas Tanah', min: 10, max: 100, val: 65, unit: '%' }
+        ],
+        question: 'Apa yang terjadi pada tinggi genangan air di hilir ketika tutupan hutan diturunkan hingga di bawah 20% saat curah hujan tinggi?'
+      },
+      2: {
+        title: 'Simulasi 2: Lereng dan Tanah Longsor',
+        subtitle: 'Bandingkan kestabilan lereng bervegetasi lebat dengan lereng gundul pada berbagai tingkat kemiringan.',
+        vars: [
+          { id: 'v1', label: 'Tutupan Vegetasi Akar Kuat', min: 0, max: 100, val: 80, unit: '%' },
+          { id: 'v2', label: 'Kemiringan Lereng Bukit', min: 10, max: 75, val: 35, unit: '°' },
+          { id: 'v3', label: 'Intensitas & Durasi Hujan', min: 10, max: 100, val: 45, unit: '%' }
+        ],
+        question: 'Mengapa lereng dengan kemiringan 55° yang kehilangan vegetasi sangat cepat mengalami ketidakstabilan tanah saat hujan lebat?'
+      },
+      3: {
+        title: 'Simulasi 3: Mangrove dan Abrasi Pesisir',
+        subtitle: 'Uji kekuatan sabuk hijau hutan mangrove dalam meredam energi gelombang laut dan melindungi garis pantai.',
+        vars: [
+          { id: 'v1', label: 'Kerapatan Sabuk Hijau Mangrove', min: 0, max: 100, val: 85, unit: '%' },
+          { id: 'v2', label: 'Intensitas Gelombang & Pasang Laut', min: 10, max: 100, val: 45, unit: '%' },
+          { id: 'v3', label: 'Ketahanan Sedimen Garis Pantai', min: 10, max: 100, val: 75, unit: '%' }
+        ],
+        question: 'Bagaimana perubahan kondisi garis pantai dan permukiman pesisir apabila kerapatan mangrove dikurangi menjadi 0%?'
+      },
+      4: {
+        title: 'Simulasi 4: Sampah dan Banjir Perkotaan',
+        subtitle: 'Simulasikan dampak penumpukan sampah plastik terhadap kapasitas saluran drainase perkotaan saat hujan.',
+        vars: [
+          { id: 'v1', label: 'Volume Sampah di Saluran', min: 0, max: 100, val: 20, unit: '%' },
+          { id: 'v2', label: 'Kapasitas Saluran Drainase', min: 20, max: 100, val: 80, unit: '%' },
+          { id: 'v3', label: 'Intensitas Hujan Perkotaan', min: 10, max: 100, val: 55, unit: 'mm/jam' },
+          { id: 'v4', label: 'Kebersihan Pintu Air & Gorong-gorong', min: 0, max: 100, val: 85, unit: '%' }
+        ],
+        question: 'Meskipun kapasitas drainase dibangun besar (80%), mengapa genangan tetap meluap ke jalan raya jika volume sampah mencapai 85%?'
+      },
+      5: {
+        title: 'Simulasi 5: Pembangunan dan Resapan Air',
+        subtitle: 'Amati perubahan karakteristik limpasan air ketika ruang terbuka hijau (RTH) berubah menjadi permukaan beton.',
+        vars: [
+          { id: 'v1', label: 'Persentase Ruang Terbuka Hijau (RTH)', min: 5, max: 90, val: 45, unit: '%' },
+          { id: 'v2', label: 'Luas Permukaan Beton/Aspal', min: 10, max: 95, val: 55, unit: '%' },
+          { id: 'v3', label: 'Jumlah Sumur Resapan & Biopori', min: 0, max: 100, val: 50, unit: 'unit' },
+          { id: 'v4', label: 'Intensitas Hujan', min: 10, max: 100, val: 50, unit: 'mm/jam' }
+        ],
+        question: 'Bagaimana peran penambahan sumur resapan dan biopori dalam membantu kawasan perkotaan yang memiliki luas permukaan beton tinggi?'
+      }
+    };
+
+    let simState = { v1: 75, v2: 50, v3: 70, v4: 65 };
+    let simFrame = 0;
+    let simAnimId = null;
+
+    function renderSimulasi() {
+      const cfg = SIM_CONFIGS[appState.activeSim];
+      // Reset defaults for current sim
+      cfg.vars.forEach(v => { simState[v.id] = v.val; });
+
+      return `
+        <div class="space-y-6">
+          <!-- Selector 5 Simulasi -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            ${[1, 2, 3, 4, 5].map(num => `
+              <button onclick="switchSim(${num})"
+                class="p-3 rounded-2xl text-left border-2 transition-all cursor-pointer ${
+                  appState.activeSim === num
+                    ? 'bg-sky-700 text-white border-sky-700 shadow-md'
+                    : 'bg-white text-slate-800 border-slate-200 hover:border-sky-400'
+                }">
+                <span class="text-[11px] font-bold uppercase ${appState.activeSim === num ? 'text-emerald-300' : 'text-sky-600'}">Lab ${num}</span>
+                <p class="text-xs font-extrabold line-clamp-1 mt-0.5">${SIM_CONFIGS[num].title.split(': ')[1]}</p>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Lab Container -->
+          <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-xs space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">${cfg.title}</h1>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">${cfg.subtitle}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="controlSim('play')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                  <i class="fa-solid fa-play"></i> Mulai
+                </button>
+                <button onclick="controlSim('pause')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                  <i class="fa-solid fa-pause"></i> Jeda
+                </button>
+                <button onclick="controlSim('reset')" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                  <i class="fa-solid fa-rotate-left"></i> Ulang
+                </button>
+              </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6">
+              <!-- Left: Visual Canvas -->
+              <div class="lg:col-span-7 space-y-3">
+                <div class="relative rounded-2xl overflow-hidden border-2 border-slate-800 bg-sky-100 h-72 sm:h-80">
+                  <canvas id="sim-canvas" class="w-full h-full block"></canvas>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-600 flex items-center gap-2">
+                  <i class="fa-solid fa-circle-info text-sky-600"></i>
+                  <span>Model visual edukatif sederhana untuk memahami hubungan sebab-akibat lingkungan (bukan alat prediksi cuaca/bencana tervalidasi).</span>
+                </div>
+              </div>
+
+              <!-- Right: Variable Sliders -->
+              <div class="lg:col-span-5 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-sliders text-sky-600"></i> Panel Pengatur Variabel
+                </h3>
+                ${cfg.vars.map(v => `
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span class="text-slate-700">${v.label}</span>
+                      <span id="label-${v.id}" class="text-sky-700 font-bold">${v.val} ${v.unit}</span>
+                    </div>
+                    <input type="range" min="${v.min}" max="${v.max}" value="${v.val}"
+                      oninput="updateSimVar('${v.id}', this.value, '${v.unit}')" />
+                  </div>
+                `).join('')}
+
+                <!-- Live Metrics -->
+                <div id="sim-metrics" class="pt-3 border-t border-slate-200 grid grid-cols-2 gap-2.5">
+                  <!-- Updated dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Automated Cause-Effect & Conclusion Box -->
+            <div id="sim-analysis-box" class="grid md:grid-cols-2 gap-4">
+              <!-- Updated dynamically -->
+            </div>
+
+            <!-- Guiding Analysis Question -->
+            <div class="p-4 rounded-2xl bg-orange-50 border border-orange-200 flex items-start gap-3">
+              <i class="fa-solid fa-lightbulb text-orange-500 text-lg mt-0.5"></i>
+              <div>
+                <h4 class="font-bold text-orange-950 text-xs sm:text-sm">Pertanyaan Analisis Eksperimen:</h4>
+                <p class="text-xs sm:text-sm text-slate-700 mt-0.5">${cfg.question}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchSim(num) {
+      appState.activeSim = num;
+      appState.simRunning = true;
+      document.getElementById('view-container').innerHTML = renderSimulasi();
+      initSimCanvas();
+    }
+
+    function controlSim(action) {
+      if (action === 'play') {
+        appState.simRunning = true;
+        showToast('Simulasi dijalankan.', 'info');
+      } else if (action === 'pause') {
+        appState.simRunning = false;
+        showToast('Simulasi dijeda sementara.', 'info');
+      } else if (action === 'reset') {
+        switchSim(appState.activeSim);
+        showToast('Variabel simulasi dikembalikan ke awal.', 'info');
+      }
+    }
+
+    function updateSimVar(varId, val, unit) {
+      simState[varId] = Number(val);
+      const lbl = document.getElementById(`label-${varId}`);
+      if (lbl) lbl.textContent = `${val} ${unit}`;
+
+      // Coupled logic for Sim 5 (RTH vs Beton)
+      if (appState.activeSim === 5) {
+        if (varId === 'v1') {
+          simState.v2 = Math.max(5, 100 - Number(val));
+          const lbl2 = document.getElementById('label-v2');
+          if (lbl2) lbl2.textContent = `${simState.v2} %`;
+        } else if (varId === 'v2') {
+          simState.v1 = Math.max(5, 100 - Number(val));
+          const lbl1 = document.getElementById('label-v1');
+          if (lbl1) lbl1.textContent = `${simState.v1} %`;
+        }
+      }
+      updateSimAnalysis();
+    }
+
+    function calculateSimOutcome() {
+      const s = appState.activeSim;
+      if (s === 1) {
+        const forest = simState.v1;
+        const rain = simState.v2;
+        const absorb = (forest * 0.6 + simState.v3 * 0.25 + simState.v4 * 0.15);
+        const runoff = Math.max(5, Math.min(95, Math.round(100 - absorb * 0.85)));
+        const floodLevel = Math.max(0, Math.min(100, Math.round((rain * 0.7) + (runoff * 0.55) - 35)));
+        const status = forest >= 60 ? 'Hutan Lebat (Seimbang)' : forest >= 30 ? 'Hutan Berkurang (Waspada)' : 'Hutan Gundul (Rentan Genangan)';
+        return {
+          m1Label: 'Infiltrasi vs Limpasan',
+          m1Val: `${100 - runoff}% / ${runoff}%`,
+          m2Label: 'Indeks Genangan Edukatif',
+          m2Val: `${floodLevel}%`,
+          status,
+          floodLevel,
+          cause: `Tutupan hutan ${forest}% dengan intensitas hujan ${rain} mm/jam menghasilkan limpasan permukaan sebesar ${runoff}%.`,
+          conclusion: floodLevel > 60
+            ? 'Kesimpulan Otomatis: Tutupan hutan yang rendah membuat air hujan gagal meresap ke tanah sehingga limpasan permukaan melonjak dan memicu genangan tinggi di hilir.'
+            : 'Kesimpulan Otomatis: Vegetasi hutan dan daerah resapan bekerja efektif menyerap air hujan sehingga aliran permukaan tetap terkendali.'
+        };
+      } else if (s === 2) {
+        const veg = simState.v1;
+        const slope = simState.v2;
+        const rain = simState.v3;
+        const instability = Math.max(5, Math.min(98, Math.round((slope * 0.9) + (rain * 0.5) - (veg * 0.65))));
+        const status = instability > 65 ? 'Lereng Tidak Stabil (Rawan Longsor)' : instability > 35 ? 'Kejenuhan Tanah Sedang' : 'Lereng Stabil Terlindungi Akar';
+        return {
+          m1Label: 'Daya Ikat Akar',
+          m1Val: `${veg}%`,
+          m2Label: 'Tingkat Kejenuhan Lereng',
+          m2Val: `${instability}%`,
+          status,
+          floodLevel: instability,
+          cause: `Kemiringan lereng ${slope}° dengan tutupan vegetasi ${veg}% menerima beban air hujan ${rain}%.`,
+          conclusion: instability > 65
+            ? 'Kesimpulan Otomatis: Minimnya akar pengikat tanah pada lereng curam menyebabkan tanah cepat jenuh air dan kehilangan daya geser sehingga mudah longsor.'
+            : 'Kesimpulan Otomatis: Sistem perakaran vegetasi mampu mengikat butiran tanah dan menjaga kestabilan lereng meskipun diguyur hujan.'
+        };
+      } else if (s === 3) {
+        const mangrove = simState.v1;
+        const wave = simState.v2;
+        const coast = simState.v3;
+        const erosion = Math.max(5, Math.min(95, Math.round((wave * 0.85) - (mangrove * 0.6) - (coast * 0.2) + 25)));
+        const status = mangrove >= 60 ? 'Pesisir Terlindungi Sabuk Hijau' : mangrove >= 25 ? 'Sabuk Mangrove Menipis' : 'Pesisir Terbuka (Rentan Abrasi)';
+        return {
+          m1Label: 'Redaman Gelombang',
+          m1Val: `${Math.round(mangrove * 0.85)}%`,
+          m2Label: 'Kerentanan Abrasi Pantai',
+          m2Val: `${erosion}%`,
+          status,
+          floodLevel: erosion,
+          cause: `Kerapatan mangrove ${mangrove}% berhadapan dengan intensitas gelombang laut ${wave}%.`,
+          conclusion: erosion > 60
+            ? 'Kesimpulan Otomatis: Berkurangnya hutan mangrove menghilangkan pemecah gelombang alami sehingga energi ombak langsung mengikis daratan pantai (abrasi).'
+            : 'Kesimpulan Otomatis: Akar tunjang mangrove yang rapat berhasil meredam energi gelombang dan menahan sedimen garis pantai.'
+        };
+      } else if (s === 4) {
+        const trash = simState.v1;
+        const cap = simState.v2;
+        const rain = simState.v3;
+        const gate = simState.v4;
+        const effectiveCap = Math.max(10, Math.round(cap * (1 - trash / 125) * (gate / 100)));
+        const overflow = Math.max(0, Math.min(100, Math.round((rain * 0.95) - effectiveCap + 35)));
+        const status = overflow > 60 ? 'Saluran Tersumbat (Meluap)' : overflow > 30 ? 'Aliran Melambat' : 'Saluran Lancar & Bersih';
+        return {
+          m1Label: 'Kapasitas Efektif Drainase',
+          m1Val: `${effectiveCap}%`,
+          m2Label: 'Potensi Luapan Genangan',
+          m2Val: `${overflow}%`,
+          status,
+          floodLevel: overflow,
+          cause: `Volume sampah ${trash}% menyumbat saluran sehingga kapasitas drainase turun menjadi ${effectiveCap}%.`,
+          conclusion: overflow > 60
+            ? 'Kesimpulan Otomatis: Penumpukan sampah menyumbat gorong-gorong dan mempersempit kapasitas drainase sehingga air hujan meluap menggenangi permukiman.'
+            : 'Kesimpulan Otomatis: Drainase yang bersih dari sampah mampu mengalirkan debit air hujan dengan lancar menuju muara.'
+        };
+      } else {
+        const rth = simState.v1;
+        const beton = simState.v2;
+        const biopori = simState.v3;
+        const rain = simState.v4;
+        const infiltration = Math.min(85, Math.round(rth * 0.7 + biopori * 0.25));
+        const runoff = Math.max(15, 100 - infiltration);
+        const puddle = Math.max(0, Math.min(100, Math.round((runoff * 0.6) + (rain * 0.5) - 30)));
+        const status = rth >= 30 ? 'Tata Ruang Seimbang (RTH ≥ 30%)' : 'Dominasi Beton (Minim Resapan)';
+        return {
+          m1Label: 'Rasio Resapan : Limpasan',
+          m1Val: `${infiltration}% : ${runoff}%`,
+          m2Label: 'Beban Limpasan Kota',
+          m2Val: `${puddle}%`,
+          status,
+          floodLevel: puddle,
+          cause: `Wilayah dengan RTH ${rth}%, permukaan beton ${beton}%, dan ${biopori} unit biopori menerima hujan ${rain} mm/jam.`,
+          conclusion: puddle > 60
+            ? 'Kesimpulan Otomatis: Dominasi lapisan kedap air (beton/aspal) tanpa RTH dan biopori memadai menyebabkan limpasan air permukaan melonjak tajam.'
+            : 'Kesimpulan Otomatis: Ketersediaan Ruang Terbuka Hijau (RTH) dan lubang biopori menjaga keseimbangan siklus air di kawasan terbangun.'
+        };
+      }
+    }
+
+    function updateSimAnalysis() {
+      const res = calculateSimOutcome();
+      const metricsEl = document.getElementById('sim-metrics');
+      const analysisEl = document.getElementById('sim-analysis-box');
+      if (!metricsEl || !analysisEl) return;
+
+      const isHigh = res.floodLevel > 60;
+      metricsEl.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+          <p class="text-[11px] text-slate-500">${res.m1Label}</p>
+          <p class="text-sm font-extrabold text-sky-700">${res.m1Val}</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+          <p class="text-[11px] text-slate-500">${res.m2Label}</p>
+          <p class="text-sm font-extrabold ${isHigh ? 'text-rose-600' : 'text-emerald-600'}">${res.m2Val}</p>
+        </div>
+      `;
+
+      analysisEl.innerHTML = `
+        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+          <span class="text-[11px] font-bold uppercase text-sky-700">Status Visual: ${res.status}</span>
+          <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">${res.cause}</p>
+        </div>
+        <div class="p-4 rounded-2xl ${isHigh ? 'bg-rose-50 border-rose-200' : 'bg-emerald-50 border-emerald-200'} border">
+          <span class="text-[11px] font-bold uppercase ${isHigh ? 'text-rose-700' : 'text-emerald-700'}">Hasil Eksperimen</span>
+          <p class="text-xs sm:text-sm text-slate-800 font-medium mt-1 leading-relaxed">${res.conclusion}</p>
+        </div>
+      `;
+    }
+
+    function initSimCanvas() {
+      updateSimAnalysis();
+      if (simAnimId) cancelAnimationFrame(simAnimId);
+
+      function drawLoop() {
+        const canvas = document.getElementById('sim-canvas');
+        if (!canvas) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (canvas.width !== rect.width || canvas.height !== rect.height) {
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+        }
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+
+        if (appState.simRunning) simFrame++;
+        const res = calculateSimOutcome();
+        const s = appState.activeSim;
+
+        // Sky gradient
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, res.floodLevel > 60 ? '#475569' : '#38bdf8');
+        skyGrad.addColorStop(1, '#e0f2fe');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Clouds
+        ctx.fillStyle = res.floodLevel > 60 ? '#334155' : '#ffffff';
+        for (let i = 0; i < 4; i++) {
+          const cx = ((i * w * 0.28) + simFrame * 0.3) % (w + 100) - 50;
+          ctx.beginPath();
+          ctx.arc(cx, 38, 22, 0, Math.PI * 2);
+          ctx.arc(cx + 20, 34, 26, 0, Math.PI * 2);
+          ctx.arc(cx + 42, 38, 20, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Rain drops based on intensity variable
+        const rainIntensity = s === 3 ? 15 : (s === 4 || s === 5 ? simState.v3 : simState.v2);
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.55)';
+        ctx.lineWidth = 1.5;
+        const dropCount = Math.floor(rainIntensity * 0.8);
+        for (let i = 0; i < dropCount; i++) {
+          const rx = (i * 53 + simFrame * 2) % w;
+          const ry = (i * 37 + simFrame * 7) % (h - 40) + 45;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 3, ry + 10);
+          ctx.stroke();
+        }
+
+        // Scene-specific terrain & elements
+        if (s === 1) {
+          // Hill & Valley
+          ctx.fillStyle = '#78350f';
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.45);
+          ctx.lineTo(w * 0.48, h * 0.78);
+          ctx.lineTo(w, h * 0.78);
+          ctx.lineTo(w, h);
+          ctx.lineTo(0, h);
+          ctx.closePath();
+          ctx.fill();
+
+          // Grass layer
+          ctx.fillStyle = simState.v1 > 30 ? '#16a34a' : '#a16207';
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.45);
+          ctx.lineTo(w * 0.48, h * 0.78);
+          ctx.lineTo(w, h * 0.78);
+          ctx.lineTo(w, h * 0.82);
+          ctx.lineTo(w * 0.48, h * 0.82);
+          ctx.lineTo(0, h * 0.49);
+          ctx.closePath();
+          ctx.fill();
+
+          // Trees proportional to v1
+          const treeCount = Math.floor((simState.v1 / 100) * 12);
+          for (let t = 0; t < treeCount; t++) {
+            const tx = 25 + t * ((w * 0.42) / 12);
+            const ty = h * 0.45 + (tx / (w * 0.48)) * (h * 0.33);
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(tx - 2, ty - 14, 4, 14);
+            ctx.fillStyle = '#059669';
+            ctx.beginPath();
+            ctx.moveTo(tx, ty - 34);
+            ctx.lineTo(tx - 11, ty - 12);
+            ctx.lineTo(tx + 11, ty - 12);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Houses in valley
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(w * 0.62, h * 0.68, 34, 24);
+          ctx.fillStyle = '#ea580c';
+          ctx.beginPath();
+          ctx.moveTo(w * 0.60, h * 0.68);
+          ctx.lineTo(w * 0.62 + 17, h * 0.58);
+          ctx.lineTo(w * 0.62 + 38, h * 0.68);
+          ctx.fill();
+
+          // Flood water level
+          const waterH = (res.floodLevel / 100) * (h * 0.24);
+          ctx.fillStyle = 'rgba(14, 116, 144, 0.78)';
+          ctx.fillRect(w * 0.45, h * 0.78 - waterH, w * 0.55, waterH + 10);
+        } else if (s === 2) {
+          // Steep Slope
+          const slopeRad = (simState.v2 * Math.PI) / 180;
+          const topY = h * 0.28;
+          const footX = Math.min(w * 0.75, w * 0.25 + Math.cos(slopeRad) * 180);
+          ctx.fillStyle = '#92400e';
+          ctx.beginPath();
+          ctx.moveTo(0, topY);
+          ctx.lineTo(w * 0.3, topY);
+          ctx.lineTo(footX, h * 0.85);
+          ctx.lineTo(w, h * 0.85);
+          ctx.lineTo(w, h);
+          ctx.lineTo(0, h);
+          ctx.closePath();
+          ctx.fill();
+
+          // Vegetation on slope
+          const vCount = Math.floor((simState.v1 / 100) * 9);
+          for (let i = 0; i < vCount; i++) {
+            const ratio = (i + 0.5) / 9;
+            const vx = w * 0.3 + ratio * (footX - w * 0.3);
+            const vy = topY + ratio * (h * 0.85 - topY);
+            ctx.fillStyle = '#10b981';
+            ctx.beginPath();
+            ctx.arc(vx, vy - 8, 9, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Sliding soil blocks if instability high
+          if (res.floodLevel > 60) {
+            const slideOffset = (simFrame * 1.5) % 45;
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(w * 0.45 + slideOffset, h * 0.55 + slideOffset * 0.7, 16, 12);
+            ctx.fillRect(w * 0.52 + slideOffset, h * 0.64 + slideOffset * 0.7, 20, 14);
+          }
+        } else if (s === 3) {
+          // Beach & Sea
+          ctx.fillStyle = '#fde68a';
+          ctx.fillRect(0, h * 0.68, w * 0.55, h * 0.32);
+          ctx.fillStyle = '#0284c7';
+          const waveSurge = Math.sin(simFrame * 0.08) * (simState.v2 * 0.25);
+          ctx.fillRect(w * 0.45 - waveSurge, h * 0.66, w * 0.6 + waveSurge, h * 0.34);
+
+          // Mangroves
+          const mCount = Math.floor((simState.v1 / 100) * 8);
+          for (let m = 0; m < mCount; m++) {
+            const mx = w * 0.36 + m * 16;
+            const my = h * 0.68;
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(mx, my - 12);
+            ctx.lineTo(mx - 6, my + 4);
+            ctx.moveTo(mx, my - 12);
+            ctx.lineTo(mx + 6, my + 4);
+            ctx.stroke();
+            ctx.fillStyle = '#059669';
+            ctx.beginPath();
+            ctx.arc(mx, my - 18, 11, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Coastal house
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(w * 0.14, h * 0.54, 42, 30);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(w * 0.12, h * 0.50, 46, 8);
+        } else if (s === 4) {
+          // Urban Road & Drainage Channel
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(0, h * 0.65, w, h * 0.35);
+          // Drainage ditch in middle
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(w * 0.35, h * 0.65, w * 0.3, h * 0.28);
+
+          // Trash blocks inside drain
+          const trashCount = Math.floor((simState.v1 / 100) * 18);
+          for (let tr = 0; tr < trashCount; tr++) {
+            ctx.fillStyle = tr % 2 === 0 ? '#f97316' : '#ef4444';
+            ctx.fillRect(w * 0.37 + (tr * 19) % (w * 0.25), h * 0.85 - (tr % 3) * 8, 10, 7);
+          }
+
+          // Water in drain & overflowing onto street
+          const waterHeight = 25 + (res.floodLevel / 100) * 65;
+          ctx.fillStyle = 'rgba(14, 165, 233, 0.75)';
+          ctx.fillRect(w * 0.35, h * 0.93 - waterHeight, w * 0.3, waterHeight);
+          if (res.floodLevel > 50) {
+            const streetFlood = ((res.floodLevel - 50) / 50) * 26;
+            ctx.fillRect(0, h * 0.65 - streetFlood, w, streetFlood);
+          }
+        } else {
+          // Urban vs RTH split
+          const rthWidth = (simState.v1 / 100) * w;
+          // Green area
+          ctx.fillStyle = '#16a34a';
+          ctx.fillRect(0, h * 0.68, rthWidth, h * 0.32);
+          // Concrete area
+          ctx.fillStyle = '#64748b';
+          ctx.fillRect(rthWidth, h * 0.68, w - rthWidth, h * 0.32);
+
+          // Buildings on concrete
+          for (let b = rthWidth + 20; b < w - 30; b += 48) {
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(b, h * 0.46, 30, h * 0.22);
+          }
+          // Trees on RTH
+          for (let g = 20; g < rthWidth - 15; g += 36) {
+            ctx.fillStyle = '#065f46';
+            ctx.beginPath();
+            ctx.arc(g, h * 0.60, 14, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Runoff puddle on concrete
+          const puddleH = (res.floodLevel / 100) * 24;
+          ctx.fillStyle = 'rgba(2, 132, 199, 0.72)';
+          ctx.fillRect(rthWidth, h * 0.68 - puddleH, w - rthWidth, puddleH);
+        }
+
+        // HUD Badge on Canvas
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+        ctx.beginPath();
+        ctx.roundRect(12, 12, 235, 34, 10);
+        ctx.fill();
+        ctx.fillStyle = res.floodLevel > 60 ? '#fb7185' : '#34d399';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.fillText(res.status, 24, 33);
+
+        simAnimId = requestAnimationFrame(drawLoop);
+      }
+      simAnimId = requestAnimationFrame(drawLoop);
+    }
+
+    // 8. GAME EDUKASI 1: TARIK TAMBANG LINGKUNGAN
+    const TUG_QUESTIONS = [
+      { q: 'Apa fungsi utama hutan mangrove di kawasan pesisir Batam?', opts: ['Meredam gelombang laut & mencegah abrasi pantai', 'Mempercepat pengikisan daratan pantai', 'Menyebabkan banjir rob di perkotaan'], ans: 0 },
+      { q: 'Tindakan paling tepat untuk mencegah banjir akibat penyumbatan drainase adalah...', opts: ['Membuang sampah plastik ke selokan saat hujan', 'Memilah sampah dan menjaga saluran air bersih', 'Menutup seluruh permukaan tanah dengan beton'], ans: 1 },
+      { q: 'Penggundulan hutan di daerah hulu waduk menyebabkan...', opts: ['Meningkatnya cadangan air bersih', 'Berkurangnya resapan air dan meningkatnya limpasan permukaan', 'Menurunnya risiko tanah longsor'], ans: 1 },
+      { q: 'Kegiatan menata dan memulihkan lahan bekas tambang agar tidak longsor disebut...', opts: ['Deforestasi', 'Reklamasi', 'Intrusi'], ans: 1 },
+      { q: 'Contoh mitigasi nonstruktural dalam pengurangan risiko bencana adalah...', opts: ['Edukasi siaga bencana di sekolah & penataan ruang (RTRW)', 'Membangun dinding beton penahan tebing', 'Membangun tanggul pemecah ombak'], ans: 0 },
+      { q: 'Eksploitasi air tanah berlebihan di wilayah pesisir dapat mengakibatkan...', opts: ['Penurunan permukaan tanah & intrusi air laut', 'Peningkatan ketinggian bukit', 'Berkurangnya suhu udara global'], ans: 0 },
+      { q: 'Lubang vertikal di tanah untuk meningkatkan resapan air hujan disebut...', opts: ['Biopori', 'Abrasi', 'Erosi'], ans: 0 },
+      { q: 'Mengapa tidak semua bencana alam disebabkan oleh manusia?', opts: ['Karena gempa tektonik dan gunung meletus adalah proses geologis alam murni', 'Karena manusia dapat menghentikan pergerakan lempeng bumi', 'Karena hujan tidak pernah turun di daerah pegunungan'], ans: 0 }
+    ];
+
+    let tugState = {
+      ropePos: 0, // -100 (Pelestari Menang) to +100 (Perusak Menang)
+      scorePelestari: 0,
+      scorePerusak: 0,
+      qIndex: 0,
+      active: false,
+      timer: 60
+    };
+
+    function renderGame() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold">Gamifikasi Pendidikan IPS</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">TARIK TAMBANG LINGKUNGAN</h1>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Bantu <strong>Tim Pelestari Lingkungan</strong> menarik tambang dengan menjawab tantangan cepat seputar mitigasi bencana!</p>
+              </div>
+              <button onclick="startTugGame()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-sky-600 hover:from-emerald-400 hover:to-sky-500 text-white font-extrabold text-sm shadow-lg cursor-pointer flex items-center gap-2">
+                <i class="fa-solid fa-play"></i> MULAI PERTANDINGAN
+              </button>
+            </div>
+
+            <!-- Tug of War Arena -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-sky-200 via-emerald-100 to-amber-100 border-2 border-slate-300 p-5 sm:p-8">
+              <!-- Scoreboard -->
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <div class="px-4 py-2 rounded-2xl bg-emerald-700 text-white shadow-md">
+                  <p class="text-[10px] uppercase font-bold text-emerald-200">Tim Kamu</p>
+                  <p class="text-sm sm:text-base font-extrabold">PELESTARI LINGKUNGAN</p>
+                </div>
+                <div class="px-4 py-2 rounded-2xl bg-slate-900 text-white font-display font-extrabold text-lg">
+                  <i class="fa-solid fa-stopwatch text-orange-400 mr-1.5"></i><span id="tug-timer">60</span>d
+                </div>
+                <div class="px-4 py-2 rounded-2xl bg-rose-700 text-white shadow-md text-right">
+                  <p class="text-[10px] uppercase font-bold text-rose-200">Lawan</p>
+                  <p class="text-sm sm:text-base font-extrabold">PERUSAK LINGKUNGAN</p>
+                </div>
+              </div>
+
+              <!-- Visual Rope & Teams -->
+              <div class="relative h-36 flex items-center justify-center my-2">
+                <!-- Center Victory Line -->
+                <div class="absolute inset-y-0 left-1/2 w-1 bg-slate-900/30 border-l-2 border-dashed border-slate-800"></div>
+                <div class="absolute -top-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-bold">GARIS TENGAH</div>
+
+                <!-- Moving Rope Assembly -->
+                <div id="tug-rope-group" class="tug-character flex items-center justify-center w-full" style="transform: translateX(0px);">
+                  <!-- Left Team: Pelestari -->
+                  <div class="flex items-center gap-1 sm:gap-2 text-emerald-700 shrink-0">
+                    <div class="flex flex-col items-center">
+                      <i class="fa-solid fa-person-digging text-3xl sm:text-4xl"></i>
+                      <span class="text-[10px] font-bold bg-emerald-600 text-white px-1.5 rounded">Reboisasi</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                      <i class="fa-solid fa-seedling text-3xl sm:text-4xl"></i>
+                      <span class="text-[10px] font-bold bg-emerald-600 text-white px-1.5 rounded">Mangrove</span>
+                    </div>
+                  </div>
+
+                  <!-- The Rope -->
+                  <div class="relative h-3 w-36 sm:w-64 bg-amber-700 rounded-full mx-2 border-y-2 border-amber-900 flex items-center justify-center">
+                    <!-- Red Flag Marker -->
+                    <div class="w-4 h-7 bg-orange-500 border-2 border-white rounded-xs shadow-md"></div>
+                  </div>
+
+                  <!-- Right Team: Perusak -->
+                  <div class="flex items-center gap-1 sm:gap-2 text-rose-700 shrink-0">
+                    <div class="flex flex-col items-center">
+                      <i class="fa-solid fa-trash-can text-3xl sm:text-4xl"></i>
+                      <span class="text-[10px] font-bold bg-rose-600 text-white px-1.5 rounded">Sampah</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                      <i class="fa-solid fa-fire text-3xl sm:text-4xl"></i>
+                      <span class="text-[10px] font-bold bg-rose-600 text-white px-1.5 rounded">Deforestasi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Progress Tug Bar -->
+              <div class="mt-4">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-emerald-800">Zona Menang Pelestari</span>
+                  <span class="text-rose-800">Zona Menang Perusak</span>
+                </div>
+                <div class="w-full h-3.5 bg-rose-300 rounded-full overflow-hidden border border-slate-400">
+                  <div id="tug-meter-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 50%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question Control Panel -->
+            <div id="tug-question-box" class="p-6 rounded-3xl bg-slate-900 text-white text-center space-y-3">
+              <p class="text-sm sm:text-base text-slate-300">Tekan tombol <strong>MULAI PERTANDINGAN</strong> di atas untuk memulai tarik tambang pengetahuan!</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initTugGameUI() {
+      tugState.active = false;
+    }
+
+    function startTugGame() {
+      tugState = {
+        ropePos: 0,
+        scorePelestari: 0,
+        scorePerusak: 0,
+        qIndex: 0,
+        active: true,
+        timer: 60
+      };
+      updateTugVisuals();
+      renderTugQuestion();
+
+      if (window.tugGameInterval) clearInterval(window.tugGameInterval);
+      window.tugGameInterval = setInterval(() => {
+        if (!tugState.active) return;
+        tugState.timer--;
+        // AI Perusak pulls slightly every 2 seconds
+        if (tugState.timer % 2 === 0) {
+          tugState.ropePos += 7;
+          updateTugVisuals();
+          checkTugWin();
+        }
+        const timerEl = document.getElementById('tug-timer');
+        if (timerEl) timerEl.textContent = tugState.timer;
+
+        if (tugState.timer <= 0) {
+          endTugGame(tugState.ropePos <= 0);
+        }
+      }, 1000);
+    }
+
+    function renderTugQuestion() {
+      const box = document.getElementById('tug-question-box');
+      if (!box || !tugState.active) return;
+      const qObj = TUG_QUESTIONS[tugState.qIndex % TUG_QUESTIONS.length];
+
+      box.innerHTML = `
+        <div class="text-left space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Tantangan #${tugState.qIndex + 1}</span>
+            <span class="text-xs text-slate-400">Jawab benar untuk menarik tambang ke kiri!</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white">${qObj.q}</h3>
+          <div class="grid sm:grid-cols-3 gap-3">
+            ${qObj.opts.map((opt, idx) => `
+              <button onclick="answerTug(${idx})"
+                class="p-3.5 rounded-2xl bg-slate-800 hover:bg-sky-700 border border-slate-700 hover:border-sky-400 text-left text-xs sm:text-sm font-medium text-white transition-all cursor-pointer">
+                <strong class="text-emerald-400 mr-1.5">${String.fromCharCode(65 + idx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerTug(choiceIdx) {
+      if (!tugState.active) return;
+      const qObj = TUG_QUESTIONS[tugState.qIndex % TUG_QUESTIONS.length];
+      if (choiceIdx === qObj.ans) {
+        tugState.ropePos -= 24;
+        showToast('Tarik kuat! Jawaban benar!', 'success');
+      } else {
+        tugState.ropePos += 16;
+        showToast('Kurang tepat! Tim Perusak menarik tali.', 'warning');
+      }
+      tugState.qIndex++;
+      updateTugVisuals();
+      if (!checkTugWin()) {
+        renderTugQuestion();
+      }
+    }
+
+    function updateTugVisuals() {
+      const ropeGroup = document.getElementById('tug-rope-group');
+      const meterBar = document.getElementById('tug-meter-bar');
+      const clamped = Math.max(-100, Math.min(100, tugState.ropePos));
+      if (ropeGroup) {
+        ropeGroup.style.transform = `translateX(${clamped * 0.9}px)`;
+      }
+      if (meterBar) {
+        const pelestariPct = Math.round(50 - (clamped / 2));
+        meterBar.style.width = `${pelestariPct}%`;
+      }
+    }
+
+    function checkTugWin() {
+      if (tugState.ropePos <= -90) {
+        endTugGame(true);
+        return true;
+      } else if (tugState.ropePos >= 90) {
+        endTugGame(false);
+        return true;
+      }
+      return false;
+    }
+
+    function endTugGame(pelestariWon) {
+      tugState.active = false;
+      clearInterval(window.tugGameInterval);
+      const box = document.getElementById('tug-question-box');
+      if (!box) return;
+
+      if (pelestariWon) {
+        addXP(50, 'Menang Tarik Tambang Lingkungan!');
+        box.innerHTML = `
+          <div class="py-4 space-y-3">
+            <div class="text-4xl text-emerald-400"><i class="fa-solid fa-trophy"></i></div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-300">SELAMAT! TIM PELESTARI LINGKUNGAN MENANG!</h3>
+            <p class="text-sm text-slate-300 max-w-xl mx-auto">Pengetahuanmu tentang pelestarian hutan, pengelolaan sampah, dan mitigasi bencana berhasil mengalahkan perilaku perusak lingkungan!</p>
+            <button onclick="startTugGame()" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm cursor-pointer">Main Lagi</button>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="py-4 space-y-3">
+            <div class="text-4xl text-rose-400"><i class="fa-solid fa-rotate-right"></i></div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-rose-300">Tim Perusak Lingkungan Unggul Kali Ini!</h3>
+            <p class="text-sm text-slate-300 max-w-xl mx-auto">Jangan menyerah! Pelajari kembali materi mitigasi bencana dan tantang kembali untuk menyelamatkan lingkungan.</p>
+            <button onclick="startTugGame()" class="px-6 py-2.5 rounded-xl bg-orange-500 text-white font-bold text-sm cursor-pointer">Coba Lagi</button>
+          </div>
+        `;
+      }
+    }
+
+    // 9. FLASH CARD INTERAKTIF
+    function renderFlashCard() {
+      const card = FLASHCARDS_DATA[appState.flashIndex];
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs text-center space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Kartu Konsep Cepat</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Flash Card Kebencanaan & Lingkungan</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik kartu di bawah ini untuk membalik dan melihat penjelasan konsepnya.</p>
+            </div>
+
+            <!-- 3D Flip Card -->
+            <div class="max-w-xl mx-auto perspective-1000">
+              <div onclick="flipFlashCard()" class="relative w-full h-72 cursor-pointer transform-style-3d ${appState.flashFlipped ? 'rotate-y-180' : ''}">
+                <!-- Front -->
+                <div class="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-sky-600 via-teal-600 to-emerald-600 text-white p-8 flex flex-col items-center justify-center shadow-xl">
+                  <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-4">${card.category} • Kartu ${appState.flashIndex + 1}/${FLASHCARDS_DATA.length}</span>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold">${card.term}</h2>
+                  <p class="text-xs text-sky-100 mt-6"><i class="fa-solid fa-hand-pointer mr-1.5"></i> Klik untuk membalik kartu</p>
+                </div>
+                <!-- Back -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-slate-900 text-white p-8 flex flex-col items-center justify-center shadow-xl border-2 border-emerald-400">
+                  <span class="text-xs font-bold text-emerald-400 uppercase mb-2">Pengertian / Penjelasan</span>
+                  <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${card.def}</p>
+                  <p class="text-xs text-slate-400 mt-5"><i class="fa-solid fa-rotate mr-1"></i> Klik untuk kembali ke istilah</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="flex items-center justify-center gap-4">
+              <button onclick="navFlashCard(-1)" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer">
+                <i class="fa-solid fa-chevron-left mr-1.5"></i> Sebelumnya
+              </button>
+              <span class="text-sm font-bold text-slate-600">${appState.flashIndex + 1} / ${FLASHCARDS_DATA.length}</span>
+              <button onclick="navFlashCard(1)" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm cursor-pointer">
+                Berikutnya <i class="fa-solid fa-chevron-right ml-1.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipFlashCard() {
+      appState.flashFlipped = !appState.flashFlipped;
+      document.getElementById('view-container').innerHTML = renderFlashCard();
+    }
+
+    function navFlashCard(dir) {
+      appState.flashFlipped = false;
+      appState.flashIndex = (appState.flashIndex + dir + FLASHCARDS_DATA.length) % FLASHCARDS_DATA.length;
+      document.getElementById('view-container').innerHTML = renderFlashCard();
+    }
+
+    // 10. MEDIA PRESENTASI INTERAKTIF
+    function renderPresentasi() {
+      const slide = SLIDES_DATA[appState.slideIndex];
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Bahan Tayang Kelas</span>
+                <h1 class="text-2xl font-extrabold text-slate-900">Media Presentasi Pembelajaran</h1>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">${slide.tag}</span>
+            </div>
+
+            <!-- Slide Stage -->
+            <div class="rounded-3xl bg-gradient-to-br ${slide.bg} text-white p-7 sm:p-12 min-h-[340px] flex flex-col justify-between shadow-xl">
+              <div class="space-y-5">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold text-emerald-300">${slide.tag}</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">${slide.title}</h2>
+                <ul class="space-y-3 pt-2">
+                  ${slide.bullets.map(b => `
+                    <li class="flex items-start gap-3 text-sm sm:text-base text-slate-100">
+                      <i class="fa-solid fa-circle-arrow-right text-orange-400 mt-1"></i>
+                      <span>${b}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+              <div class="pt-6 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
+                <span>DISASTER EXPLORER • IPS Kelas VIII Fase D</span>
+                <span>Lalu Ismayadi, S.Pd. – SMPN 41 Batam</span>
+              </div>
+            </div>
+
+            <!-- Slide Controls -->
+            <div class="flex items-center justify-between">
+              <button onclick="changeSlide(-1)" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer">
+                <i class="fa-solid fa-arrow-left mr-1.5"></i> Slide Sebelumnya
+              </button>
+              <div class="flex gap-1.5">
+                ${SLIDES_DATA.map((_, i) => `
+                  <button onclick="goToSlide(${i})" class="w-3 h-3 rounded-full transition-all cursor-pointer ${i === appState.slideIndex ? 'bg-sky-600 w-7' : 'bg-slate-300'}"></button>
+                `).join('')}
+              </div>
+              <button onclick="changeSlide(1)" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm cursor-pointer">
+                Slide Selanjutnya <i class="fa-solid fa-arrow-right ml-1.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeSlide(dir) {
+      appState.slideIndex = (appState.slideIndex + dir + SLIDES_DATA.length) % SLIDES_DATA.length;
+      document.getElementById('view-container').innerHTML = renderPresentasi();
+    }
+    function goToSlide(idx) {
+      appState.slideIndex = idx;
+      document.getElementById('view-container').innerHTML = renderPresentasi();
+    }
+
+    // 11. LKPD DIGITAL INTERAKTIF
+    function renderLKPD() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Lembar Kerja Peserta Didik</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">LKPD Digital: Detektif Risiko Lingkungan</h1>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Isi identitas dan hasil pengamatan lingkungan sekitarmu di Kota Batam, lalu simpan atau cetak hasilnya.</p>
+              </div>
+              <button onclick="window.print()" class="no-print px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs cursor-pointer flex items-center gap-2">
+                <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+              </button>
+            </div>
+
+            <!-- Identitas Siswa -->
+            <div class="grid sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Peserta Didik</label>
+                <input id="lkpd-nama" type="text" placeholder="Contoh: Aulia Putri" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
+                <input id="lkpd-kelas" type="text" placeholder="Contoh: VIII-A" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kelurahan / Kecamatan Tempat Tinggal</label>
+                <input id="lkpd-lokasi" type="text" placeholder="Contoh: Tiban / Sekupang, Batam" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500" />
+              </div>
+            </div>
+
+            <!-- Pertanyaan LKPD -->
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-bold text-slate-800 mb-1.5">1. Identifikasi Aktivitas Manusia di Sekitar Tempat Tinggalmu:</label>
+                <p class="text-xs text-slate-500 mb-2">Amati lingkungan sekitar rumah atau sekolahmu (saluran drainase, perbukitan, ruang terbuka hijau, atau kawasan pesisir). Aktivitas manusia apa yang berpotensi memengaruhi keseimbangan lingkungan?</p>
+                <textarea id="lkpd-q1" rows="3" placeholder="Tuliskan hasil pengamatanmu di sini..." class="w-full p-3.5 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-slate-800 mb-1.5">2. Analisis Hubungan Sebab-Akibat & Potensi Bencana:</label>
+                <p class="text-xs text-slate-500 mb-2">Jelaskan bagaimana aktivitas tersebut dapat meningkatkan kerentanan bencana (misalnya banjir genangan, longsor, abrasi, atau kebakaran lahan) serta dampaknya bagi warga sekitar!</p>
+                <textarea id="lkpd-q2" rows="3" placeholder="Tuliskan analisis sebab-akibatmu di sini..." class="w-full p-3.5 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-slate-800 mb-1.5">3. Rancangan Solusi Mitigasi & Aksi Nyata Pelajar:</label>
+                <p class="text-xs text-slate-500 mb-2">Susun minimal 2 usulan solusi sederhana yang dapat dilakukan oleh pelajar, sekolah, dan masyarakat untuk mengurangi risiko bencana tersebut!</p>
+                <textarea id="lkpd-q3" rows="3" placeholder="Tuliskan solusi konkretmu di sini..." class="w-full p-3.5 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500"></textarea>
+              </div>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center justify-end gap-3 pt-2">
+              <button onclick="submitLKPD()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white font-extrabold text-sm shadow-lg cursor-pointer flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Simpan Jawaban LKPD (+40 XP)
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitLKPD() {
+      const nama = document.getElementById('lkpd-nama').value.trim();
+      const q1 = document.getElementById('lkpd-q1').value.trim();
+      const q2 = document.getElementById('lkpd-q2').value.trim();
+      const q3 = document.getElementById('lkpd-q3').value.trim();
+
+      if (!nama || !q1 || !q2 || !q3) {
+        showToast('Mohon lengkapi nama dan seluruh jawaban LKPD terlebih dahulu.', 'warning');
+        return;
+      }
+      addXP(40, `LKPD atas nama ${nama} berhasil disimpan!`);
+    }
+
+    // 12. KUIS DAN ASESMEN SUMATIF
+    let userQuizAnswers = {};
+
+    function renderKuis() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Evaluasi Pembelajaran</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Kuis & Asesmen Sumatif (10 Soal)</h1>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Pilih satu jawaban yang paling tepat pada setiap soal untuk mengukur pemahamanmu.</p>
+              </div>
+              ${appState.quizScore !== null ? `
+                <div class="px-5 py-3 rounded-2xl bg-emerald-600 text-white text-center shadow-md">
+                  <p class="text-[11px] uppercase font-bold text-emerald-100">Skor Akhir</p>
+                  <p class="text-2xl font-extrabold">${appState.quizScore} / 100</p>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="space-y-5">
+              ${QUIZ_QUESTIONS.map((item, qIdx) => {
+                const chosen = userQuizAnswers[qIdx];
+                const isSubmitted = appState.quizScore !== null;
+                return `
+                  <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <p class="text-sm sm:text-base font-bold text-slate-900">
+                      <span class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-600 text-white text-xs mr-2">No. ${qIdx + 1}</span>
+                      ${item.q}
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-2.5">
+                      ${item.options.map((opt, oIdx) => {
+                        let btnStyle = 'bg-white border-slate-200 text-slate-700 hover:border-sky-400';
+                        if (isSubmitted) {
+                          if (oIdx === item.ans) btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-bold';
+                          else if (chosen === oIdx && oIdx !== item.ans) btnStyle = 'bg-rose-100 border-rose-500 text-rose-950';
+                        } else if (chosen === oIdx) {
+                          btnStyle = 'bg-sky-600 border-sky-600 text-white font-semibold';
+                        }
+                        return `
+                          <button onclick="selectQuizOption(${qIdx}, ${oIdx})"
+                            class="p-3 rounded-xl border text-left text-xs sm:text-sm transition-all cursor-pointer ${btnStyle}">
+                            <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                    ${isSubmitted ? `
+                      <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600">
+                        <strong class="text-sky-700">Pembahasan:</strong> ${item.exp}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+              <button onclick="resetQuiz()" class="px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs cursor-pointer">
+                <i class="fa-solid fa-rotate-left mr-1.5"></i> Ulangi Kuis
+              </button>
+              <button onclick="submitQuiz()" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-sky-600 hover:from-emerald-400 hover:to-sky-500 text-white font-extrabold text-sm shadow-lg cursor-pointer flex items-center gap-2">
+                <i class="fa-solid fa-check-to-slot"></i> Kirim & Lihat Nilai
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      if (appState.quizScore !== null) return;
+      userQuizAnswers[qIdx] = oIdx;
+      document.getElementById('view-container').innerHTML = renderKuis();
+    }
+
+    function submitQuiz() {
+      if (Object.keys(userQuizAnswers).length < QUIZ_QUESTIONS.length) {
+        showToast(`Masih ada ${QUIZ_QUESTIONS.length - Object.keys(userQuizAnswers).length} soal yang belum dijawab!`, 'warning');
+        return;
+      }
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach((item, idx) => {
+        if (userQuizAnswers[idx] === item.ans) correctCount++;
+      });
+      appState.quizScore = correctCount * 10;
+      addXP(appState.quizScore, `Asesmen selesai! Skor kamu ${appState.quizScore}/100.`);
+      document.getElementById('view-container').innerHTML = renderKuis();
+    }
+
+    function resetQuiz() {
+      userQuizAnswers = {};
+      appState.quizScore = null;
+      document.getElementById('view-container').innerHTML = renderKuis();
+    }
+
+    // 13. REFLEKSI PEMBELAJARAN
+    function renderRefleksi() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Refleksi Diri & Komitmen Hijau</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Refleksi Pembelajaran</h1>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Renungkan pengalaman belajarmu hari ini dan tuliskan komitmen nyata untuk menjaga lingkungan.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                <label class="block text-sm font-bold text-sky-950 mb-1.5">1. Hal baru apa yang paling berkesan kamu pelajari hari ini?</label>
+                <textarea id="ref-1" rows="3" placeholder="Tuliskan pemahaman barumu..." class="w-full p-3 rounded-xl border border-sky-200 bg-white text-sm focus:outline-none focus:border-sky-500"></textarea>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <label class="block text-sm font-bold text-emerald-950 mb-1.5">2. Kebiasaan apa yang akan kamu ubah mulai hari ini demi lingkungan?</label>
+                <textarea id="ref-2" rows="3" placeholder="Contoh: Selalu membawa botol minum isi ulang dan tidak membuang sampah ke parit..." class="w-full p-3 rounded-xl border border-emerald-200 bg-white text-sm focus:outline-none focus:border-emerald-500"></textarea>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-3">
+              <h3 class="font-bold text-emerald-400 text-sm"><i class="fa-solid fa-seedling mr-1.5"></i> Checklist Aksi Pelajar Pelestari Lingkungan (SMPN 41 Batam)</h3>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 accent-emerald-500" /> Membuang sampah pada tempatnya & memilah plastik
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 accent-emerald-500" /> Menghemat penggunaan air bersih & listrik
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 accent-emerald-500" /> Menjaga tanaman sekolah & ekosistem mangrove pesisir
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 accent-emerald-500" /> Mengingatkan keluarga tentang kesiapsiagaan bencana
+                </label>
+              </div>
+            </div>
+
+            <button onclick="saveRefleksi()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-md cursor-pointer">
+              <i class="fa-solid fa-heart mr-1.5"></i> Simpan Refleksi & Komitmen (+25 XP)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveRefleksi() {
+      const r1 = document.getElementById('ref-1').value.trim();
+      const r2 = document.getElementById('ref-2').value.trim();
+      if (!r1 || !r2) {
+        showToast('Silakan isi kedua kolom refleksi terlebih dahulu.', 'warning');
+        return;
+      }
+      addXP(25, 'Terima kasih atas refleksi dan komitmen hebatmu!');
+    }
+
+    // 14. GLOSARIUM
+    function renderGlosarium(filterText = '') {
+      const filtered = GLOSSARY_DATA.filter(g =>
+        g.term.toLowerCase().includes(filterText.toLowerCase()) ||
+        g.desc.toLowerCase().includes(filterText.toLowerCase())
+      );
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Kamus Istilah IPS</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Glosarium Kebencanaan & Lingkungan</h1>
+              </div>
+              <div class="w-full sm:w-72 relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                <input type="text" value="${filterText}" oninput="filterGlossary(this.value)" placeholder="Cari istilah..."
+                  class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              ${filtered.map(item => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-400 transition-colors">
+                  <h3 class="font-bold text-sky-800 text-sm">${item.term}</h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterGlossary(val) {
+      document.getElementById('view-container').innerHTML = renderGlosarium(val);
+      const input = document.querySelector('#view-container input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    // 15. REFERENSI DAN DAFTAR PUSTAKA
+    function renderReferensi() {
+      const refs = [
+        {
+          title: 'Keputusan Kepala BSKAP Nomor 046/H/KR/2025',
+          desc: 'Capaian Pembelajaran pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah pada Kurikulum Merdeka (Mata Pelajaran IPS Fase D).',
+          url: 'https://kurikulum.kemdikbud.go.id',
+          tag: 'Regulasi Kurikulum'
+        },
+        {
+          title: 'Ilmu Pengetahuan Sosial untuk SMP/MTs Kelas VIII (Edisi Revisi 2025)',
+          desc: 'Supardi, dkk. Diterbitkan oleh Pusat Perbukuan, Badan Standar, Kurikulum, dan Asesmen Pendidikan, Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen).',
+          url: 'https://buku.kemdikbud.go.id',
+          tag: 'Buku Teks Utama'
+        },
+        {
+          title: 'Undang-Undang Republik Indonesia Nomor 24 Tahun 2007 tentang Penanggulangan Bencana',
+          desc: 'Landasan hukum definisi bencana, mitigasi struktural dan nonstruktural, serta penyelenggaraan penanggulangan bencana di Indonesia.',
+          url: 'https://bnpb.go.id',
+          tag: 'Regulasi Nasional'
+        },
+        {
+          title: 'Badan Nasional Penanggulangan Bencana (BNPB) & Portal InaRISK',
+          desc: 'Kajian Risiko Bencana Indonesia, Indeks Risiko Bencana Indonesia (IRBI), dan edukasi keluarga tangguh bencana.',
+          url: 'https://inarisk.bnpb.go.id',
+          tag: 'Sumber Resmi Kebencanaan'
+        },
+        {
+          title: 'Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)',
+          desc: 'Informasi peringatan dini cuaca ekstrem, perubahan iklim, curah hujan, dan dinamika gelombang laut pesisir.',
+          url: 'https://www.bmkg.go.id',
+          tag: 'Cuaca & Iklim'
+        },
+        {
+          title: 'Kementerian Lingkungan Hidup dan Kehutanan (KLHK)',
+          desc: 'Data status hutan, daerah aliran sungai (DAS), rehabilitasi ekosistem mangrove, dan pengendalian kebakaran hutan dan lahan.',
+          url: 'https://www.menlhk.go.id',
+          tag: 'Lingkungan & Kehutanan'
+        },
+        {
+          title: 'Pusat Vulkanologi dan Mitigasi Bencana Geologi (PVMBG) – Kementerian ESDM',
+          desc: 'Informasi gerakan tanah (tanah longsor), aktivitas vulkanik, dan panduan reklamasi serta keselamatan geologi pertambangan.',
+          url: 'https://vsi.esdm.go.id',
+          tag: 'Geologi & Pertambangan'
+        }
+      ];
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Akuntabilitas Ilmiah</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Referensi & Daftar Pustaka Resmi</h1>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Seluruh materi dalam aplikasi ini disusun berdasarkan dokumen kurikulum resmi pemerintah dan lembaga negara terkait.</p>
+            </div>
+
+            <div class="space-y-3">
+              ${refs.map(r => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">${r.tag}</span>
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">${r.title}</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">${r.desc}</p>
+                  </div>
+                  <a href="${r.url}" target="_blank" rel="noopener noreferrer"
+                    class="shrink-0 px-4 py-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-300 text-sky-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                    <span>Kunjungi Situs</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 16. PROFIL PENGEMBANG
+    function renderProfil() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xs">
+            <div class="h-36 bg-gradient-to-r from-sky-700 via-teal-600 to-emerald-600"></div>
+            <div class="px-6 sm:px-10 pb-8 -mt-14">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div class="flex items-end gap-4">
+                  <div class="w-28 h-28 rounded-3xl bg-slate-900 border-4 border-white text-white flex items-center justify-center font-display font-extrabold text-3xl shadow-xl">
+                    LI
+                  </div>
+                  <div class="pb-1">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pengembang Media Pembelajaran Interaktif</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Lalu Ismayadi, S.Pd.</h1>
+                  </div>
+                </div>
+                <span class="px-4 py-2 rounded-2xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold">
+                  <i class="fa-solid fa-school mr-1.5"></i> SMPN 41 Batam
+                </span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <p class="text-xs text-slate-500">Instansi Tugas</p>
+                  <p class="font-bold text-slate-800 text-sm mt-0.5">SMP Negeri 41 Batam, Kepulauan Riau</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <p class="text-xs text-slate-500">Mata Pelajaran</p>
+                  <p class="font-bold text-slate-800 text-sm mt-0.5">Ilmu Pengetahuan Sosial (IPS)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <p class="text-xs text-slate-500">Jenjang / Fase</p>
+                  <p class="font-bold text-slate-800 text-sm mt-0.5">Kelas VIII SMP • Fase D</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <p class="text-xs text-slate-500">Aplikasi MPI</p>
+                  <p class="font-bold text-emerald-700 text-sm mt-0.5">DISASTER EXPLORER (v1.0)</p>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-sky-950 text-white space-y-2">
+                <h3 class="font-bold text-emerald-400 text-base">Visi Pengembangan Media Pembelajaran</h3>
+                <p class="text-sm text-slate-200 leading-relaxed">
+                  “Menghadirkan pembelajaran Ilmu Pengetahuan Sosial yang kontekstual, interaktif, dan bermakna sehingga peserta didik tidak hanya memahami konsep kebencanaan secara teoretis, tetapi juga tumbuh menjadi generasi peduli lingkungan yang tangguh dan solutif bagi Kota Batam dan Indonesia.”
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize default state on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebar();
+      updateProgressUI();
+    });
+  </script>
+</body>
+</html>
